@@ -1,37 +1,52 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 export const useMenuStore = defineStore('menu', () => {
-  const dishes = ref([
+  // 1. 初始化时：先去翻翻“日记本”（本地缓存），如果没有记录，再用默认的“老四样”
+  const dishes = ref(uni.getStorageSync('family_dishes') || [
     { name: '西红柿炒鸡蛋', tag: '家常素菜' },
     { name: '土豆炖牛腩', tag: '招牌硬菜' },
     { name: '紫菜蛋花汤', tag: '快手汤羹' },
     { name: '清炒时蔬', tag: '健康轻食' }
   ])
 
-  const todayMeals = ref([
+  const todayMeals = ref(uni.getStorageSync('family_meals') || [
     { name: '早餐', selectedDish: '' },
     { name: '午餐', selectedDish: '' },
     { name: '晚餐', selectedDish: '' }
   ])
 
-  // 新增：记录当前正在为第几顿饭（0=早餐, 1=午餐, 2=晚餐）选菜
-  // 如果是 -1，说明只是随便逛逛菜品库，不是在选菜
+  // 🌟 新增魔法：监听数据变化！只要菜品库一有变动，立刻写进缓存
+  watch(dishes, (newVal) => {
+    uni.setStorageSync('family_dishes', newVal)
+  }, { deep: true }) // deep: true 表示深度监听，连数组里面元素的细微改变都能察觉
+
+  // 🌟 新增魔法：只要三餐安排一有变动，立刻写进缓存
+  watch(todayMeals, (newVal) => {
+    uni.setStorageSync('family_meals', newVal)
+  }, { deep: true })
+
   const currentSelectingIndex = ref(-1)
 
-  // 新增：选好菜后，执行这个动作把菜名填进去
   function chooseDish(dishName: string) {
     if (currentSelectingIndex.value !== -1) {
       todayMeals.value[currentSelectingIndex.value].selectedDish = dishName
-      // 填完之后，把状态恢复为“未选菜”状态
       currentSelectingIndex.value = -1 
     }
+  }
+
+  function addNewDish(dishName: string) {
+    dishes.value.push({
+      name: dishName,
+      tag: '🌟 新增美味'
+    })
   }
 
   return { 
     dishes, 
     todayMeals,
     currentSelectingIndex,
-    chooseDish
+    chooseDish,
+    addNewDish
   }
 })
