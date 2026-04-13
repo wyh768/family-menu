@@ -2,7 +2,6 @@ import { defineStore } from 'pinia'
 import { ref, watch } from 'vue'
 
 export const useMenuStore = defineStore('menu', () => {
-  // 1. 初始化时：先去翻翻“日记本”（本地缓存），如果没有记录，再用默认的“老四样”
   const dishes = ref(uni.getStorageSync('family_dishes') || [
     { name: '西红柿炒鸡蛋', tag: '家常素菜' },
     { name: '土豆炖牛腩', tag: '招牌硬菜' },
@@ -16,12 +15,10 @@ export const useMenuStore = defineStore('menu', () => {
     { name: '晚餐', selectedDish: '' }
   ])
 
-  // 🌟 新增魔法：监听数据变化！只要菜品库一有变动，立刻写进缓存
   watch(dishes, (newVal) => {
     uni.setStorageSync('family_dishes', newVal)
-  }, { deep: true }) // deep: true 表示深度监听，连数组里面元素的细微改变都能察觉
+  }, { deep: true })
 
-  // 🌟 新增魔法：只要三餐安排一有变动，立刻写进缓存
   watch(todayMeals, (newVal) => {
     uni.setStorageSync('family_meals', newVal)
   }, { deep: true })
@@ -42,11 +39,17 @@ export const useMenuStore = defineStore('menu', () => {
     })
   }
 
+  // 🌟 新增：删除菜品的动作
+  function deleteDish(index: number) {
+    dishes.value.splice(index, 1)
+  }
+
   return { 
     dishes, 
     todayMeals,
     currentSelectingIndex,
     chooseDish,
-    addNewDish
+    addNewDish,
+    deleteDish // 🌟 别忘了暴露出去
   }
 })
