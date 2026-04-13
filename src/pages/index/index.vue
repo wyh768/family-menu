@@ -5,34 +5,43 @@
     </view>
 
     <view class="meal-list">
-      <view class="meal-card" v-for="(meal, index) in meals" :key="index">
+      <view class="meal-card" v-for="(meal, index) in meals" :key="index" @click="goToSelectDish(index)">
         <text class="meal-title">{{ meal.name }}</text>
-        <text class="meal-desc">点击添加菜品</text>
+        
+        <view class="meal-content">
+          <text v-if="meal.selectedDish" class="selected-dish">🍲 {{ meal.selectedDish }}</text>
+          <text v-else class="meal-desc">点击添加菜品</text>
+        </view>
       </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { useMenuStore } from '../../store/menu'
 
-// 核心数据：定义三餐的名称
-const meals = ref([
-  { name: '早餐' },
-  { name: '午餐' },
-  { name: '晚餐' }
-])
+const menuStore = useMenuStore()
+const meals = menuStore.todayMeals
+
+// 新增：点击卡片时触发的方法
+const goToSelectDish = (index: number) => {
+  // 1. 告诉大脑：我现在要为这顿饭（index）选菜了！
+  menuStore.currentSelectingIndex = index
+  
+  // 2. 自动跳转到“菜品库”页面（因为是底部导航栏页面，必须用 uni.switchTab）
+  uni.switchTab({
+    url: '/pages/menu/menu'
+  })
+}
 </script>
 
 <style lang="scss" scoped>
-/* 页面的整体背景 */
 .container {
   padding: 20px;
   min-height: 100vh;
   background-color: #F8F8F8; 
 }
 
-/* 欢迎语的样式 */
 .header {
   margin-bottom: 20px;
   .greeting {
@@ -42,19 +51,17 @@ const meals = ref([
   }
 }
 
-/* 列表的排版 */
 .meal-list {
   display: flex;
   flex-direction: column;
-  gap: 15px; /* 卡片之间的上下间距 */
+  gap: 15px; 
 }
 
-/* 单个三餐卡片的样式 */
 .meal-card {
   background-color: #FFFFFF;
-  border-radius: 12px; /* 圆角让卡片看起来更柔和 */
+  border-radius: 12px; 
   padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); /* 添加一点淡淡的阴影，增加立体感 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); 
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -62,12 +69,27 @@ const meals = ref([
   .meal-title {
     font-size: 18px;
     font-weight: bold;
-    color: #FF8C00; /* 使用我们的暖橘色主题色 */
+    color: #FF8C00; 
   }
 
-  .meal-desc {
-    font-size: 14px;
-    color: #999999;
+  .meal-content {
+    margin-top: 4px;
+    
+    .meal-desc {
+      font-size: 14px;
+      color: #999999;
+    }
+
+    /* 新增：选中菜品后的漂亮样式 */
+    .selected-dish {
+      font-size: 16px;
+      color: #333333;
+      font-weight: 500;
+      background-color: #FFF9E6;
+      padding: 6px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    }
   }
 }
 </style>

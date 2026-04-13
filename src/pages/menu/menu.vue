@@ -6,7 +6,7 @@
     </view>
 
     <view class="dish-grid">
-      <view class="dish-card" v-for="(dish, index) in dishes" :key="index">
+      <view class="dish-card" v-for="(dish, index) in dishes" :key="index" @click="handleDishClick(dish.name)">
         <text class="dish-name">{{ dish.name }}</text>
         <text class="dish-tag">{{ dish.tag }}</text>
       </view>
@@ -15,15 +15,30 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { useMenuStore } from '../../store/menu'
 
-// 核心数据：模拟咱们的家庭菜谱
-const dishes = ref([
-  { name: '西红柿炒鸡蛋', tag: '家常素菜' },
-  { name: '土豆炖牛腩', tag: '招牌硬菜' },
-  { name: '紫菜蛋花汤', tag: '快手汤羹' },
-  { name: '清炒时蔬', tag: '健康轻食' }
-])
+const menuStore = useMenuStore()
+const dishes = menuStore.dishes
+
+// 新增：点击菜品时触发的方法
+const handleDishClick = (dishName: string) => {
+  // 判断大脑里是不是正记着要选菜（不等于 -1 就是在选菜）
+  if (menuStore.currentSelectingIndex !== -1) {
+    // 1. 告诉大脑：我选好这道菜了！
+    menuStore.chooseDish(dishName)
+    
+    // 2. 选好后，自动跳回首页查看结果
+    uni.switchTab({
+      url: '/pages/index/index'
+    })
+  } else {
+    // 如果只是进来随便看看，点卡片就弹个提示
+    uni.showToast({
+      title: '这是一道美味的' + dishName,
+      icon: 'none'
+    })
+  }
+}
 </script>
 
 <style lang="scss" scoped>
