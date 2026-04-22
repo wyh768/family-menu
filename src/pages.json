@@ -23,17 +23,53 @@
       "style": {
         "navigationBarTitleText": "我的家庭"
       }
+    },
+    {
+      "path": "pages/family/create",
+      "style": {
+        "navigationBarTitleText": "创建家庭"
+      }
+    },
+    {
+      "path": "pages/family/join",
+      "style": {
+        "navigationBarTitleText": "加入家庭"
+      }
+    },
+    {
+      "path": "pages/dish/detail",
+      "style": {
+        "navigationBarTitleText": "菜品详情"
+      }
+    },
+    {
+      "path": "pages/recommend/daily",
+      "style": {
+        "navigationBarTitleText": "智能推荐"
+      }
+    },
+    {
+      "path": "pages/order/browse",
+      "style": {
+        "navigationBarTitleText": "点单"
+      }
+    },
+    {
+      "path": "pages/order/requests",
+      "style": {
+        "navigationBarTitleText": "点单管理"
+      }
     }
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "家庭菜单",
-    "navigationBarBackgroundColor": "#FFF9E6", 
+    "navigationBarBackgroundColor": "#FFF9E6",
     "backgroundColor": "#F8F8F8"
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#FF8C00", 
+    "selectedColor": "#FF8C00",
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [

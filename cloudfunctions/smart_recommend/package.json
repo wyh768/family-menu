@@ -1,0 +1,9 @@
+{
+  "name": "smart_recommend",
+  "description": "智能三餐推荐云函数",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
