@@ -59,6 +59,18 @@
       "style": {
         "navigationBarTitleText": "点单管理"
       }
+    },
+    {
+      "path": "pages/profile/edit",
+      "style": {
+        "navigationBarTitleText": "编辑资料"
+      }
+    },
+    {
+      "path": "pages/menu/week",
+      "style": {
+        "navigationBarTitleText": "周计划"
+      }
     }
   ],
   "globalStyle": {
@@ -75,19 +87,27 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "三餐"
+        "text": "三餐",
+        "iconPath": "static/icons/home.png",
+        "selectedIconPath": "static/icons/home-active.png"
       },
       {
         "pagePath": "pages/menu/menu",
-        "text": "菜品库"
+        "text": "菜品库",
+        "iconPath": "static/icons/menu.png",
+        "selectedIconPath": "static/icons/menu-active.png"
       },
       {
         "pagePath": "pages/moments/moments",
-        "text": "灵感圈"
+        "text": "灵感圈",
+        "iconPath": "static/icons/moments.png",
+        "selectedIconPath": "static/icons/moments-active.png"
       },
       {
         "pagePath": "pages/profile/profile",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "static/icons/profile.png",
+        "selectedIconPath": "static/icons/profile-active.png"
       }
     ]
   }

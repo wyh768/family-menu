@@ -171,4 +171,25 @@ export class DishService {
     // #endif
     return false
   }
+
+  /**
+   * 批量更新菜品排序
+   */
+  static async batchUpdateSortOrder(dishes: { _id: string; sortOrder: number }[]): Promise<boolean> {
+    // #ifdef MP-WEIXIN
+    const db = getDatabase()
+    try {
+      for (const dish of dishes) {
+        await db.collection(COLLECTION).doc(dish._id).update({
+          data: { sortOrder: dish.sortOrder, updateTime: serverDate() }
+        })
+      }
+      return true
+    } catch (error) {
+      console.error('批量更新排序失败:', error)
+      return false
+    }
+    // #endif
+    return false
+  }
 }

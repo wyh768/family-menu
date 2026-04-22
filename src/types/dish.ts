@@ -13,6 +13,7 @@ export interface Dish {
   category: DishCategory
   ingredients?: string[]  // 食材列表
   steps?: string[]        // 烹饪步骤
+  sortOrder?: number      // 排序权重
   creatorId: string       // 创建者ID
   creatorName?: string    // 创建者昵称
   familyId: string        // 所属家庭ID

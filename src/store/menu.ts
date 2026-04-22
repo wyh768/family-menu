@@ -2,26 +2,38 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { DishService } from '@/services/dish.service'
 import { MealService, getTodayString, createEmptyMeals } from '@/services/meal.service'
+import { ContentCheckService } from '@/services/content_check.service'
 import { useUserStore } from './user'
-import type { Dish, Meal, DishCategory } from '@/types'
+import type { Dish, Meal, MealPlan, DishCategory } from '@/types'
 
 export const useMenuStore = defineStore('menu', () => {
   // 菜品列表
   const dishes = ref<Dish[]>([])
   // 当前分类
   const currentCategory = ref<DishCategory | 'all'>('all')
+  // 搜索关键词
+  const searchQuery = ref('')
   // 筛选后的菜品
   const filteredDishes = computed(() => {
-    if (currentCategory.value === 'all') {
-      return dishes.value
-    }
-    return dishes.value.filter(d => d.category === currentCategory.value)
+    const list = currentCategory.value === 'all'
+      ? dishes.value
+      : dishes.value.filter(d => d.category === currentCategory.value)
+
+    if (!searchQuery.value.trim()) return list
+    const query = searchQuery.value.trim().toLowerCase()
+    return list.filter(d =>
+      d.name.toLowerCase().includes(query) ||
+      (d.tag && d.tag.toLowerCase().includes(query))
+    )
   })
 
   // 今日三餐计划
   const todayMeals = ref<Meal[]>(createEmptyMeals())
   const planId = ref('')
   const currentSelectingIndex = ref(-1)
+
+  // 周计划
+  const weeklyPlans = ref<MealPlan[]>([])
 
   // 加载状态
   const isLoading = ref(false)
@@ -122,6 +134,12 @@ export const useMenuStore = defineStore('menu', () => {
       return false
     }
 
+    const textCheck = await ContentCheckService.checkText(params.name)
+    if (!textCheck.pass) {
+      uni.showToast({ title: '菜名包含不合规内容', icon: 'none' })
+      return false
+    }
+
     try {
       const dishId = await DishService.createDish({
         ...params,
@@ -188,6 +206,50 @@ export const useMenuStore = defineStore('menu', () => {
   }
 
   /**
+   * 获取周计划
+   */
+  async function fetchWeeklyPlans(startDate?: string, endDate?: string) {
+    const userStore = useUserStore()
+    const familyId = userStore.userInfo?.familyId
+    if (!familyId) return
+
+    isLoading.value = true
+    try {
+      weeklyPlans.value = await MealService.getWeeklyPlans(familyId, startDate, endDate)
+    } catch (error) {
+      console.error('获取周计划失败:', error)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  /**
+   * 移动菜品排序（上移或下移）
+   */
+  async function moveDish(dishId: string, direction: 'up' | 'down'): Promise<boolean> {
+    const list = filteredDishes.value
+    const index = list.findIndex(d => d._id === dishId)
+    if (index === -1) return false
+
+    const targetIndex = direction === 'up' ? index - 1 : index + 1
+    if (targetIndex < 0 || targetIndex >= list.length) return false
+
+    // 本地交换
+    const newList = [...list]
+    const temp = newList[index]
+    newList[index] = newList[targetIndex]
+    newList[targetIndex] = temp
+
+    // 更新 sortOrder 并同步云端
+    const sortUpdates = newList.map((d, i) => ({ _id: d._id, sortOrder: i }))
+    const success = await DishService.batchUpdateSortOrder(sortUpdates)
+    if (success) {
+      await fetchDishes()
+    }
+    return success
+  }
+
+  /**
    * 初始化数据
    */
   async function initData() {
@@ -199,8 +261,10 @@ export const useMenuStore = defineStore('menu', () => {
     dishes,
     filteredDishes,
     currentCategory,
+    searchQuery,
     todayMeals,
     planId,
+    weeklyPlans,
     currentSelectingIndex,
     isLoading,
     // 方法
@@ -212,6 +276,8 @@ export const useMenuStore = defineStore('menu', () => {
     deleteDish,
     setSelectingIndex,
     setCategory,
+    fetchWeeklyPlans,
+    moveDish,
     initData
   }
 })

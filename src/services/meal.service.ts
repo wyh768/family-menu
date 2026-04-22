@@ -131,19 +131,24 @@ export class MealService {
   /**
    * 获取一周的三餐计划
    */
-  static async getWeeklyPlans(familyId: string): Promise<MealPlan[]> {
+  static async getWeeklyPlans(familyId: string, startDate?: string, endDate?: string): Promise<MealPlan[]> {
     // #ifdef MP-WEIXIN
     const db = getDatabase()
     const today = new Date()
-    const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000)
 
-    const startDate = `${weekAgo.getFullYear()}-${String(weekAgo.getMonth() + 1).padStart(2, '0')}-${String(weekAgo.getDate()).padStart(2, '0')}`
-    const endDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    const start = startDate || (() => {
+      const d = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000)
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    })()
+
+    const end = endDate || (() => {
+      return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
+    })()
 
     const { data } = await db.collection(COLLECTION)
       .where({
         familyId,
-        date: db.command.gte(startDate).and(db.command.lte(endDate))
+        date: db.command.gte(start).and(db.command.lte(end))
       })
       .orderBy('date', 'asc')
       .get()

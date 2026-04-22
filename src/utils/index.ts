@@ -100,3 +100,16 @@ export const USER_ROLES = {
   chef: '大厨',
   member: '家庭成员'
 }
+
+/**
+ * 将技术错误转为友好中文提示
+ */
+export function getErrorMessage(error: any): string {
+  if (!error) return '操作失败，请稍后重试'
+  const msg = error.errMsg || error.message || String(error)
+  if (msg.includes('network') || msg.includes('timeout')) return '网络连接失败，请检查网络设置'
+  if (msg.includes('permission') || msg.includes('auth')) return '权限不足，请联系家庭管理员'
+  if (msg.includes('not found') || msg.includes('不存在')) return '数据不存在，可能已被删除'
+  if (msg.includes('duplicate') || msg.includes('已存在')) return '该数据已存在，请勿重复操作'
+  return '操作失败，请稍后重试'
+}

@@ -6,6 +6,17 @@
       <text class="subtitle">记录家人爱吃的每一道菜</text>
     </view>
 
+    <!-- 搜索栏 -->
+    <view class="search-bar">
+      <input
+        class="search-input"
+        v-model="searchQuery"
+        placeholder="搜索菜品..."
+        confirm-type="search"
+      />
+      <text class="search-clear" v-if="searchQuery" @click="searchQuery = ''">×</text>
+    </view>
+
     <!-- 分类Tab -->
     <view class="tab-nav">
       <view
@@ -37,14 +48,28 @@
       <text class="add-text">添加新菜品</text>
     </view>
 
+    <!-- 排序模式切换 -->
+    <view class="sort-toggle" v-if="filteredDishes.length > 0">
+      <text class="toggle-btn" @click="isEditMode = !isEditMode">
+        {{ isEditMode ? '完成排序' : '排序菜品' }}
+      </text>
+    </view>
+
     <!-- 菜品列表 -->
     <view class="dish-list" v-if="filteredDishes.length > 0">
       <view
         class="dish-card"
+        :class="{ editing: isEditMode }"
         v-for="dish in filteredDishes"
         :key="dish._id"
         @click="handleDishClick(dish)"
       >
+        <!-- 排序箭头（编辑模式） -->
+        <view class="sort-arrows" v-if="isEditMode">
+          <text class="arrow-up" @click.stop="moveDish(dish._id, 'up')">↑</text>
+          <text class="arrow-down" @click.stop="moveDish(dish._id, 'down')">↓</text>
+        </view>
+
         <image
           v-if="dish.image"
           class="dish-image"
@@ -138,14 +163,16 @@ import { storeToRefs } from 'pinia'
 import { useMenuStore } from '@/store/menu'
 import { useUserStore } from '@/store/user'
 import { UploadService } from '@/services/upload.service'
+import { ContentCheckService } from '@/services/content_check.service'
 import type { Dish, DishCategory } from '@/types'
 
 const menuStore = useMenuStore()
 const userStore = useUserStore()
-const { filteredDishes, currentCategory } = storeToRefs(menuStore)
+const { filteredDishes, currentCategory, searchQuery } = storeToRefs(menuStore)
 
 // 添加菜品弹窗状态
 const showAddModal = ref(false)
+const isEditMode = ref(false)
 const newDishName = ref('')
 const newDishImage = ref('')
 const newDishImageFile = ref('') // 云存储fileID
@@ -175,6 +202,13 @@ async function chooseImage() {
 
     if (res.tempFilePaths && res.tempFilePaths.length > 0) {
       const localPath = res.tempFilePaths[0]
+
+      const imageCheck = await ContentCheckService.checkImage(localPath)
+      if (!imageCheck.pass) {
+        uni.showToast({ title: '图片内容不合规', icon: 'none' })
+        return
+      }
+
       newDishImage.value = localPath
 
       // 上传到云存储
@@ -234,6 +268,7 @@ function confirmDelete(dishId: string) {
 
 // 点击菜品
 function handleDishClick(dish: Dish) {
+  if (isEditMode.value) return
   // 如果是从首页选择菜品来的
   if (menuStore.currentSelectingIndex !== -1) {
     menuStore.chooseDish(dish)
@@ -241,6 +276,14 @@ function handleDishClick(dish: Dish) {
   } else {
     // 否则跳转到菜品详情页
     uni.navigateTo({ url: `/pages/dish/detail?id=${dish._id}` })
+  }
+}
+
+// 移动菜品排序
+async function moveDish(dishId: string, direction: 'up' | 'down') {
+  const success = await menuStore.moveDish(dishId, direction)
+  if (!success) {
+    uni.showToast({ title: '排序失败', icon: 'none' })
   }
 }
 </script>
@@ -267,6 +310,28 @@ function handleDishClick(dish: Dish) {
   .subtitle {
     font-size: 14px;
     color: #999999;
+  }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  height: 40px;
+
+  .search-input {
+    flex: 1;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .search-clear {
+    font-size: 18px;
+    color: #999999;
+    padding: 0 4px;
   }
 }
 
@@ -314,6 +379,19 @@ function handleDishClick(dish: Dish) {
   }
 }
 
+.sort-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+
+  .toggle-btn {
+    font-size: 14px;
+    color: #FF8C00;
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+}
+
 .dish-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -326,6 +404,31 @@ function handleDishClick(dish: Dish) {
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   position: relative;
+
+  &.editing {
+    border: 2px solid #FF8C00;
+  }
+
+  .sort-arrows {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .arrow-up, .arrow-down {
+      width: 24px;
+      height: 24px;
+      background-color: #FF8C00;
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+  }
 
   .dish-image {
     width: 100%;

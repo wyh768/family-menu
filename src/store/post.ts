@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { PostService } from '@/services/post.service'
+import { ContentCheckService } from '@/services/content_check.service'
 import { useUserStore } from './user'
 import type { Post, CreatePostParams } from '@/types'
 
@@ -41,6 +42,14 @@ export const usePostStore = defineStore('post', () => {
     if (!userInfo || !userInfo.familyId) {
       console.warn('未登录或未加入家庭')
       return null
+    }
+
+    if (params.content) {
+      const textCheck = await ContentCheckService.checkText(params.content)
+      if (!textCheck.pass) {
+        uni.showToast({ title: '内容包含不合规文字', icon: 'none' })
+        return null
+      }
     }
 
     try {

@@ -53,6 +53,16 @@
       </view>
       <text class="arrow">›</text>
     </view>
+
+    <!-- 周计划入口 -->
+    <view class="week-entry" v-if="userStore.hasFamily" @click="goToWeekPlan">
+      <text class="week-icon">📅</text>
+      <view class="week-text">
+        <text class="week-title">查看本周计划</text>
+        <text class="week-desc">规划一周三餐安排</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
   </view>
 </template>
 
@@ -128,6 +138,11 @@ function goToJoinFamily() {
 // 跳转到智能推荐页面
 function goToRecommend() {
   uni.navigateTo({ url: '/pages/recommend/daily' })
+}
+
+// 跳转到周计划页面
+function goToWeekPlan() {
+  uni.navigateTo({ url: '/pages/menu/week' })
 }
 </script>
 
@@ -332,6 +347,44 @@ function goToRecommend() {
   .arrow {
     font-size: 24px;
     color: #FFFFFF;
+  }
+}
+
+.week-entry {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  .week-icon {
+    font-size: 28px;
+  }
+
+  .week-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .week-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .week-desc {
+      font-size: 12px;
+      color: #999999;
+    }
+  }
+
+  .arrow {
+    font-size: 24px;
+    color: #CCCCCC;
   }
 }
 </style>

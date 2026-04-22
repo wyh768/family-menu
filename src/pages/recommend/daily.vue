@@ -6,9 +6,7 @@
     </view>
 
     <!-- 加载状态 -->
-    <view class="loading-container" v-if="isLoading">
-      <text class="loading-text">正在为您生成推荐...</text>
-    </view>
+    <LoadingSpinner :visible="isLoading" text="正在为您生成推荐..." />
 
     <!-- 推荐结果 -->
     <view class="recommend-list" v-else-if="recommendations.length > 0">
@@ -74,13 +72,15 @@ import { onLoad } from '@dcloudio/uni-app'
 import { useMenuStore } from '@/store/menu'
 import { useUserStore } from '@/store/user'
 import { MealService, getTodayString } from '@/services/meal.service'
-import type { Meal } from '@/types'
+import { SmartRecommendService } from '@/services/smart_recommend.service'
+import type { RecommendMeal } from '@/types'
+import LoadingSpinner from '@/components/LoadingSpinner.vue'
 
 const menuStore = useMenuStore()
 const userStore = useUserStore()
 
 const isLoading = ref(false)
-const recommendations = ref<Meal[]>([])
+const recommendations = ref<RecommendMeal[]>([])
 
 const allAccepted = computed(() => {
   return recommendations.value.every(m => m.accepted)
@@ -102,50 +102,30 @@ function getMealIcon(name: string): string {
 async function generateRecommendations() {
   isLoading.value = true
 
-  // 从菜品库中随机选择
-  const dishes = menuStore.dishes
-  if (dishes.length === 0) {
-    await menuStore.fetchDishes()
-  }
-
-  const availableDishes = menuStore.dishes
-
-  if (availableDishes.length < 3) {
+  const familyId = userStore.userInfo?.familyId
+  if (!familyId) {
     isLoading.value = false
     return
   }
 
-  // 随机打乱
-  const shuffled = [...availableDishes].sort(() => Math.random() - 0.5)
+  try {
+    const today = getTodayString()
+    const results = await SmartRecommendService.getRecommendations(familyId, today)
 
-  recommendations.value = [
-    {
-      name: 'breakfast',
-      displayName: '早餐',
-      selectedDish: shuffled[0]?.name || '',
-      dishId: shuffled[0]?._id,
-      dishImage: shuffled[0]?.image,
+    recommendations.value = results.map(r => ({
+      name: r.name,
+      displayName: r.displayName,
+      selectedDish: r.dishName,
+      dishId: r.dishId,
+      dishImage: r.dishImage,
       accepted: false
-    },
-    {
-      name: 'lunch',
-      displayName: '午餐',
-      selectedDish: shuffled[1]?.name || '',
-      dishId: shuffled[1]?._id,
-      dishImage: shuffled[1]?.image,
-      accepted: false
-    },
-    {
-      name: 'dinner',
-      displayName: '晚餐',
-      selectedDish: shuffled[2]?.name || '',
-      dishId: shuffled[2]?._id,
-      dishImage: shuffled[2]?.image,
-      accepted: false
-    }
-  ]
-
-  isLoading.value = false
+    }))
+  } catch (error) {
+    console.error('获取推荐失败:', error)
+    uni.showToast({ title: '推荐生成失败，请稍后重试', icon: 'none' })
+  } finally {
+    isLoading.value = false
+  }
 }
 
 function changeMeal(index: number) {
@@ -172,11 +152,9 @@ async function acceptMeal(index: number) {
 }
 
 async function acceptAll() {
-  // 获取今日计划
   const familyId = userStore.userInfo?.familyId
   if (!familyId) return
 
-  // 更新三餐计划
   const meals = recommendations.value.map(m => ({
     name: m.name,
     displayName: m.displayName,

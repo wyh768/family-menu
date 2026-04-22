@@ -17,6 +17,11 @@ export interface Meal {
   dishImage?: string
 }
 
+/** 推荐餐次（含UI状态，不写入数据库） */
+export interface RecommendMeal extends Meal {
+  accepted: boolean
+}
+
 /** 一日三餐计划 */
 export interface MealPlan {
   _id: string
