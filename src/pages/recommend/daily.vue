@@ -6,7 +6,9 @@
     </view>
 
     <!-- 加载状态 -->
-    <LoadingSpinner :visible="isLoading" text="正在为您生成推荐..." />
+    <view v-if="isLoading">
+      <LoadingSpinner :visible="true" text="正在为您生成推荐..." />
+    </view>
 
     <!-- 推荐结果 -->
     <view class="recommend-list" v-else-if="recommendations.length > 0">

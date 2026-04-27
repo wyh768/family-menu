@@ -15,7 +15,9 @@
     </scroll-view>
 
     <!-- 加载状态 -->
-    <LoadingSpinner :visible="isLoading" text="加载中..." />
+    <view v-if="isLoading">
+      <LoadingSpinner :visible="true" text="加载中..." />
+    </view>
 
     <!-- 三餐卡片 -->
     <view class="meal-list" v-else-if="currentPlan">
