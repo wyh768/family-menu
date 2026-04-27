@@ -13,7 +13,7 @@ exports.main = async (event, context) => {
   const openid = wxContext.OPENID
 
   try {
-    // 查找是否已存在用户
+    // 1. 按openid查找用户
     const userResult = await db.collection('Users').where({
       openid: openid
     }).get()
@@ -38,7 +38,31 @@ exports.main = async (event, context) => {
       }
     }
 
-    // 创建新用户
+    // 2. 兜底：查找没有openid的旧记录（客户端直接创建的用户），补上openid
+    const legacyResult = await db.collection('Users').where({
+      openid: db.command.eq(null).or(db.command.exists(false))
+    }).limit(1).get()
+
+    if (legacyResult.data.length > 0) {
+      const legacyUser = legacyResult.data[0]
+      await db.collection('Users').doc(legacyUser._id).update({
+        data: {
+          openid: openid,
+          nickName: event.nickName || legacyUser.nickName,
+          avatarUrl: event.avatarUrl || legacyUser.avatarUrl,
+          updateTime: db.serverDate()
+        }
+      })
+      legacyUser.openid = openid
+      legacyUser.nickName = event.nickName || legacyUser.nickName
+      legacyUser.avatarUrl = event.avatarUrl || legacyUser.avatarUrl
+      return {
+        success: true,
+        data: legacyUser
+      }
+    }
+
+    // 3. 真正的新用户，创建记录
     const now = db.serverDate()
     const result = await db.collection('Users').add({
       data: {
