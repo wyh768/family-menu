@@ -42,6 +42,12 @@
       <text class="section-title">家庭管理</text>
 
       <view class="menu-list">
+        <view class="menu-item" @click="goToOrderBrowse">
+          <text class="item-icon">🛒</text>
+          <text class="item-text">我要点单</text>
+          <text class="item-arrow">›</text>
+        </view>
+
         <view class="menu-item" @click="showInviteCode">
           <text class="item-icon">📨</text>
           <text class="item-text">邀请家人</text>
@@ -93,7 +99,7 @@
       <view class="modal-body">
         <text class="invite-label">分享以下邀请码给家人</text>
         <view class="invite-code-box">
-          <text class="invite-code">{{ userStore.getInviteCode() }}</text>
+          <text class="invite-code">{{ inviteCode }}</text>
         </view>
         <button class="copy-btn" @click="copyInviteCode">复制邀请码</button>
       </view>
@@ -110,19 +116,20 @@ const userStore = useUserStore()
 
 const showInviteModal = ref(false)
 
-// 头像文字
 const avatarText = computed(() => {
   const name = userStore.userInfo?.nickName || '新'
   return name.charAt(0)
 })
 
-// 成员数量
 const memberCount = computed(() => {
   return userStore.familyInfo?.members?.length || 0
 })
 
+const inviteCode = computed(() => {
+  return userStore.familyInfo?.inviteCode || ''
+})
+
 onShow(() => {
-  // 刷新家庭信息
   if (userStore.userInfo?.familyId) {
     userStore.fetchFamilyInfo(userStore.userInfo.familyId)
   }
@@ -140,6 +147,10 @@ function goToJoin() {
   uni.navigateTo({ url: '/pages/family/join' })
 }
 
+function goToOrderBrowse() {
+  uni.navigateTo({ url: '/pages/order/browse' })
+}
+
 function showInviteCode() {
   showInviteModal.value = true
 }
@@ -147,7 +158,7 @@ function showInviteCode() {
 function copyInviteCode() {
   // #ifdef MP-WEIXIN
   wx.setClipboardData({
-    data: userStore.getInviteCode(),
+    data: inviteCode.value,
     success: () => {
       uni.showToast({ title: '已复制', icon: 'success' })
     }
@@ -156,7 +167,6 @@ function copyInviteCode() {
 }
 
 function goToMembers() {
-  // 可以跳转到成员管理页面
   uni.showToast({ title: '功能开发中', icon: 'none' })
 }
 
