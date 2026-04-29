@@ -165,8 +165,8 @@ function goToWeekPlan() {
       width: 52px;
       height: 52px;
       border-radius: 50%;
-      background-color: #FFF2E8;
-      border: 2px solid #FFF2E8;
+      background-color: #FFF0EB;
+      border: 2px solid #FFF0EB;
     }
 
     .user-text {
@@ -182,8 +182,8 @@ function goToWeekPlan() {
 
       .family-name {
         font-size: 12px;
-        color: #FF7A45;
-        background: #FFF2E8;
+        color: #FF6B3D;
+        background: #FFF0EB;
         padding: 2px 10px;
         border-radius: 12px;
         align-self: flex-start;
@@ -223,14 +223,14 @@ function goToWeekPlan() {
   }
 
   .create-btn {
-    background-color: #FF7A45;
+    background: linear-gradient(135deg, #C2185B, #FF6B3D);
     color: #FFFFFF;
   }
 
   .join-btn {
     background-color: #FFFFFF;
-    color: #FF7A45;
-    border: 1.5px solid #FF7A45;
+    color: #FF6B3D;
+    border: 1.5px solid #FF6B3D;
   }
 }
 
@@ -281,7 +281,7 @@ function goToWeekPlan() {
     .meal-title {
       font-size: 16px;
       font-weight: bold;
-      color: #FF7A45;
+      color: #FF6B3D;
     }
   }
 
@@ -297,7 +297,7 @@ function goToWeekPlan() {
       display: flex;
       align-items: center;
       gap: 12px;
-      background-color: #FFF2E8;
+      background-color: #FFF0EB;
       padding: 12px;
       border-radius: 12px;
 
@@ -318,14 +318,14 @@ function goToWeekPlan() {
 }
 
 .recommend-entry {
-  background: linear-gradient(135deg, #FF7A45 0%, #FFB347 100%);
+  background: linear-gradient(135deg, #C2185B 0%, #FF6B3D 50%, #FFC928 100%);
   border-radius: 16px;
   padding: 18px 20px;
   display: flex;
   align-items: center;
   gap: 14px;
   margin-top: 20px;
-  box-shadow: 0 6px 20px rgba(255, 122, 69, 0.25);
+  box-shadow: 0 6px 20px rgba(194, 24, 91, 0.2);
 
   .recommend-icon {
     font-size: 28px;

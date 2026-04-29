@@ -183,7 +183,7 @@ async function acceptAll() {
 }
 
 .header {
-  background: linear-gradient(135deg, #FF7A45 0%, #FFB347 100%);
+  background: linear-gradient(135deg, #C2185B 0%, #FF6B3D 50%, #FFC928 100%);
   padding: 30px 16px;
   text-align: center;
 
@@ -235,7 +235,7 @@ async function acceptAll() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF2E8;
+    background-color: #FFF0EB;
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 12px;
@@ -285,7 +285,7 @@ async function acceptAll() {
     }
 
     .accept-btn, .accepted-btn {
-      background-color: #FF7A45;
+      background: linear-gradient(135deg, #C2185B, #FF6B3D);
       color: #FFFFFF;
     }
 
@@ -295,8 +295,8 @@ async function acceptAll() {
 
     .change-btn {
       background-color: #FFFFFF;
-      color: #FF7A45;
-      border: 1.5px solid #FF7A45;
+      color: #FF6B3D;
+      border: 1.5px solid #FF6B3D;
     }
   }
 }
@@ -337,14 +337,14 @@ async function acceptAll() {
   }
 
   .accept-all-btn {
-    background-color: #FF7A45;
+    background: linear-gradient(135deg, #C2185B, #FF6B3D);
     color: #FFFFFF;
   }
 
   .regenerate-btn {
     background-color: #FFFFFF;
-    color: #FF7A45;
-    border: 1.5px solid #FF7A45;
+    color: #FF6B3D;
+    border: 1.5px solid #FF6B3D;
   }
 }
 </style>

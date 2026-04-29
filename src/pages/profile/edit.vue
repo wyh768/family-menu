@@ -138,7 +138,7 @@ async function saveProfile() {
   height: 120px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: #FFF2E8;
+  background-color: #FFF0EB;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -181,7 +181,7 @@ async function saveProfile() {
 .save-btn {
   width: 100%;
   height: 52px;
-  background-color: #FF7A45;
+  background: linear-gradient(135deg, #C2185B, #FF6B3D);
   color: #FFFFFF;
   border-radius: 24px;
   font-size: 17px;

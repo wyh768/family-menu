@@ -205,7 +205,7 @@ async function submitOrder() {
     width: 72px;
     height: 72px;
     border-radius: 12px;
-    background-color: #FFF2E8;
+    background-color: #FFF0EB;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -229,8 +229,8 @@ async function submitOrder() {
 
     .dish-tag {
       font-size: 12px;
-      color: #FF7A45;
-      background: #FFF2E8;
+      color: #FF6B3D;
+      background: #FFF0EB;
       padding: 2px 10px;
       border-radius: 12px;
       align-self: flex-start;
@@ -240,7 +240,7 @@ async function submitOrder() {
   .order-btn {
     width: 70px;
     height: 40px;
-    background-color: #FF7A45;
+    background: linear-gradient(135deg, #C2185B, #FF6B3D);
     color: #FFFFFF;
     border-radius: 24px;
     font-size: 14px;
@@ -313,7 +313,7 @@ async function submitOrder() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF2E8;
+    background-color: #FFF0EB;
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 20px;
@@ -378,7 +378,7 @@ async function submitOrder() {
   }
 
   .confirm-btn {
-    background-color: #FF7A45;
+    background: linear-gradient(135deg, #C2185B, #FF6B3D);
     color: #FFFFFF;
   }
 }

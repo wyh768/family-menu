@@ -149,7 +149,7 @@ function goToToday() {
     }
 
     &.active {
-      background-color: #FF7A45;
+      background: linear-gradient(135deg, #C2185B, #FF6B3D);
 
       .date-weekday {
         color: rgba(255, 255, 255, 0.8);
@@ -188,7 +188,7 @@ function goToToday() {
     .meal-title {
       font-size: 16px;
       font-weight: bold;
-      color: #FF7A45;
+      color: #FF6B3D;
     }
   }
 
@@ -196,7 +196,7 @@ function goToToday() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF2E8;
+    background-color: #FFF0EB;
     padding: 12px;
     margin: 12px 16px 14px;
     border-radius: 12px;
@@ -269,7 +269,7 @@ function goToToday() {
   .go-today-btn {
     width: 100%;
     height: 52px;
-    background-color: #FF7A45;
+    background: linear-gradient(135deg, #C2185B, #FF6B3D);
     color: #FFFFFF;
     border-radius: 24px;
     font-size: 17px;

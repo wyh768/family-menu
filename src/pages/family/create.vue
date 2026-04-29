@@ -156,7 +156,7 @@ async function handleCreate() {
 .create-btn {
   width: 100%;
   height: 52px;
-  background-color: #FF7A45;
+  background: linear-gradient(135deg, #C2185B, #FF6B3D);
   color: #FFFFFF;
   border-radius: 24px;
   font-size: 17px;

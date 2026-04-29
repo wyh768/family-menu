@@ -221,7 +221,7 @@ async function markCompleted(orderId: string) {
     color: #555;
 
     &.active {
-      background-color: #FF7A45;
+      background: linear-gradient(135deg, #C2185B, #FF6B3D);
       color: #FFFFFF;
     }
   }
@@ -276,8 +276,8 @@ async function markCompleted(orderId: string) {
       border-radius: 12px;
 
       &.pending {
-        background-color: #FFF2E8;
-        color: #FF7A45;
+        background-color: #FFF0EB;
+        color: #FF6B3D;
       }
 
       &.accepted {
@@ -352,7 +352,7 @@ async function markCompleted(orderId: string) {
     }
 
     .accept-btn {
-      background-color: #FF7A45;
+      background: linear-gradient(135deg, #C2185B, #FF6B3D);
       color: #FFFFFF;
     }
   }
