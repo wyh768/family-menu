@@ -352,7 +352,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     background-color: #FFFFFF;
 
     &.active {
-      background: linear-gradient(135deg, #D4627A, #F08C55);
+      background: linear-gradient(135deg, #E8A0B0, #F5A87A);
       color: #FFFFFF;
     }
   }
@@ -360,7 +360,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
 .add-entry {
   background-color: #FFFFFF;
-  border: 2px dashed #F08C55;
+  border: 2px dashed #F5A87A;
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -371,12 +371,12 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .add-icon {
     font-size: 24px;
-    color: #F08C55;
+    color: #F5A87A;
   }
 
   .add-text {
     font-size: 15px;
-    color: #F08C55;
+    color: #F5A87A;
   }
 }
 
@@ -387,7 +387,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .toggle-btn {
     font-size: 14px;
-    color: #F08C55;
+    color: #F5A87A;
     padding: 6px 12px;
     border-radius: 12px;
   }
@@ -407,7 +407,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   position: relative;
 
   &.editing {
-    border: 2px solid #F08C55;
+    border: 2px solid #F5A87A;
   }
 
   .sort-arrows {
@@ -421,7 +421,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     .arrow-up, .arrow-down {
       width: 24px;
       height: 24px;
-      background: linear-gradient(135deg, #D4627A, #F08C55);
+      background: linear-gradient(135deg, #E8A0B0, #F5A87A);
       color: #FFFFFF;
       border-radius: 50%;
       display: flex;
@@ -440,7 +440,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   .dish-image-placeholder {
     width: 100%;
     height: 140px;
-    background-color: #FFF3ED;
+    background-color: #FFF8F5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -464,8 +464,8 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
     .dish-tag {
       font-size: 12px;
-      color: #F08C55;
-      background: #FFF3ED;
+      color: #F5A87A;
+      background: #FFF8F5;
       padding: 2px 10px;
       border-radius: 12px;
       align-self: flex-start;
@@ -625,7 +625,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
         color: #555;
 
         &.active {
-          background: linear-gradient(135deg, #D4627A, #F08C55);
+          background: linear-gradient(135deg, #E8A0B0, #F5A87A);
           color: #FFFFFF;
         }
       }
@@ -650,7 +650,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     }
 
     &.confirm-btn {
-      background: linear-gradient(135deg, #D4627A, #F08C55);
+      background: linear-gradient(135deg, #E8A0B0, #F5A87A);
       color: #FFFFFF;
 
       &[disabled] {

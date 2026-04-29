@@ -374,7 +374,7 @@ function goToDish(dishId?: string) {
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #D4627A, #F08C55);
+      background: linear-gradient(135deg, #E8A0B0, #F5A87A);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -415,7 +415,7 @@ function goToDish(dishId?: string) {
     display: flex;
     align-items: center;
     gap: 8px;
-    background-color: #FFF3ED;
+    background-color: #FFF8F5;
     padding: 10px 12px;
     border-radius: 12px;
     margin: 0 16px 12px;
@@ -426,7 +426,7 @@ function goToDish(dishId?: string) {
 
     .dish-name {
       font-size: 14px;
-      color: #F08C55;
+      color: #F5A87A;
       font-weight: 500;
     }
   }
@@ -476,7 +476,7 @@ function goToDish(dishId?: string) {
 
       .comment-author {
         font-size: 13px;
-        color: #F08C55;
+        color: #F5A87A;
         font-weight: 500;
       }
 
@@ -653,7 +653,7 @@ function goToDish(dishId?: string) {
   .publish-btn {
     width: 100%;
     height: 48px;
-    background: linear-gradient(135deg, #D4627A, #F08C55);
+    background: linear-gradient(135deg, #E8A0B0, #F5A87A);
     color: #FFFFFF;
     border-radius: 24px;
     font-size: 16px;
@@ -689,7 +689,7 @@ function goToDish(dishId?: string) {
   .send-btn {
     width: 70px;
     height: 44px;
-    background: linear-gradient(135deg, #D4627A, #F08C55);
+    background: linear-gradient(135deg, #E8A0B0, #F5A87A);
     color: #FFFFFF;
     border-radius: 24px;
     font-size: 14px;
