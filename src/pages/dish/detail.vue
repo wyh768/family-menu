@@ -121,12 +121,12 @@ function handleShare() {
 <style lang="scss" scoped>
 .container {
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .dish-image-section {
   width: 100%;
-  height: 280px;
+  height: 320px;
 
   .dish-image {
     width: 100%;
@@ -136,7 +136,7 @@ function handleShare() {
   .dish-image-placeholder {
     width: 100%;
     height: 100%;
-    background-color: #FFF9E6;
+    background-color: #FFF2E8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -149,7 +149,7 @@ function handleShare() {
 
 .dish-info-section {
   background-color: #FFFFFF;
-  padding: 20px;
+  padding: 20px 16px;
   margin-bottom: 12px;
 
   .dish-header {
@@ -161,15 +161,15 @@ function handleShare() {
     .dish-name {
       font-size: 22px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .dish-tag {
       font-size: 12px;
-      color: #FF8C00;
-      background: #FFF9E6;
+      color: #FF7A45;
+      background: #FFF2E8;
       padding: 4px 10px;
-      border-radius: 4px;
+      border-radius: 12px;
     }
   }
 
@@ -180,7 +180,7 @@ function handleShare() {
 
     .creator, .category {
       font-size: 13px;
-      color: #999999;
+      color: #999;
     }
   }
 
@@ -190,8 +190,8 @@ function handleShare() {
 
     button {
       flex: 1;
-      height: 44px;
-      border-radius: 8px;
+      height: 48px;
+      border-radius: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -207,28 +207,28 @@ function handleShare() {
     }
 
     .order-btn {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
     }
 
     .share-btn {
       background-color: #FFFFFF;
-      color: #FF8C00;
-      border: 1px solid #FF8C00;
+      color: #FF7A45;
+      border: 1.5px solid #FF7A45;
     }
   }
 }
 
 .section {
   background-color: #FFFFFF;
-  padding: 20px;
+  padding: 20px 16px;
   margin-bottom: 12px;
 
   .section-title {
     display: block;
     font-size: 17px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
     margin-bottom: 16px;
   }
 }
@@ -241,13 +241,13 @@ function handleShare() {
     padding: 8px 0;
 
     .ingredient-dot {
-      color: #FF8C00;
+      color: #FF7A45;
       font-size: 16px;
     }
 
     .ingredient-text {
       font-size: 15px;
-      color: #666666;
+      color: #555;
       flex: 1;
     }
   }
@@ -268,7 +268,7 @@ function handleShare() {
     .step-number {
       width: 24px;
       height: 24px;
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
       border-radius: 50%;
       font-size: 14px;
@@ -281,7 +281,7 @@ function handleShare() {
 
     .step-text {
       font-size: 15px;
-      color: #666666;
+      color: #555;
       flex: 1;
       line-height: 24px;
     }
@@ -302,7 +302,7 @@ function handleShare() {
 
   .no-recipe-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -314,7 +314,7 @@ function handleShare() {
 
   .loading-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 </style>

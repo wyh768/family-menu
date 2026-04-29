@@ -191,9 +191,9 @@ async function markCompleted(orderId: string) {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -202,7 +202,7 @@ async function markCompleted(orderId: string) {
   .title {
     font-size: 22px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 }
 
@@ -216,12 +216,12 @@ async function markCompleted(orderId: string) {
     text-align: center;
     padding: 12px;
     background-color: #FFFFFF;
-    border-radius: 8px;
+    border-radius: 24px;
     font-size: 15px;
-    color: #666666;
+    color: #555;
 
     &.active {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
     }
   }
@@ -230,14 +230,14 @@ async function markCompleted(orderId: string) {
 .order-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .order-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .order-header {
     display: flex;
@@ -251,33 +251,33 @@ async function markCompleted(orderId: string) {
       gap: 8px;
 
       .requester-avatar {
-        width: 32px;
-        height: 32px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
-        background-color: #F5F5F5;
+        background-color: #F0F0F0;
       }
 
       .requester-name {
         font-size: 15px;
-        font-weight: 500;
-        color: #333333;
+        font-weight: 600;
+        color: #222;
       }
     }
 
     .dish-name-main {
       font-size: 16px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .status-badge {
       font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 4px;
+      padding: 4px 12px;
+      border-radius: 12px;
 
       &.pending {
-        background-color: #FFF9E6;
-        color: #FF8C00;
+        background-color: #FFF2E8;
+        color: #FF7A45;
       }
 
       &.accepted {
@@ -303,10 +303,10 @@ async function markCompleted(orderId: string) {
     margin-bottom: 12px;
 
     .dish-image {
-      width: 80px;
-      height: 80px;
-      border-radius: 8px;
-      background-color: #F5F5F5;
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      background-color: #F0F0F0;
     }
 
     .dish-info {
@@ -318,16 +318,16 @@ async function markCompleted(orderId: string) {
       .dish-name {
         font-size: 16px;
         font-weight: bold;
-        color: #333333;
+        color: #222;
       }
 
       .chef-name, .order-date, .order-message {
         font-size: 13px;
-        color: #999999;
+        color: #999;
       }
 
       .order-message {
-        color: #666666;
+        color: #555;
       }
     }
   }
@@ -340,19 +340,19 @@ async function markCompleted(orderId: string) {
 
     button {
       flex: 1;
-      height: 40px;
-      border-radius: 8px;
+      height: 44px;
+      border-radius: 24px;
       font-size: 15px;
     }
 
     .reject-btn {
       background-color: #FFFFFF;
       color: #FF4D4F;
-      border: 1px solid #FF4D4F;
+      border: 1.5px solid #FF4D4F;
     }
 
     .accept-btn {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
     }
   }
@@ -363,10 +363,10 @@ async function markCompleted(orderId: string) {
 
     .complete-btn {
       width: 100%;
-      height: 40px;
+      height: 44px;
       background-color: #52C41A;
       color: #FFFFFF;
-      border-radius: 8px;
+      border-radius: 24px;
       font-size: 15px;
     }
   }
@@ -386,7 +386,7 @@ async function markCompleted(orderId: string) {
 
   .empty-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 </style>

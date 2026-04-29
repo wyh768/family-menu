@@ -117,7 +117,7 @@ function goToToday() {
 <style lang="scss" scoped>
 .container {
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
   padding-bottom: 100px;
 }
 
@@ -125,6 +125,7 @@ function goToToday() {
   background-color: #FFFFFF;
   padding: 12px 16px;
   white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   .date-item {
     display: inline-flex;
@@ -132,23 +133,23 @@ function goToToday() {
     align-items: center;
     justify-content: center;
     width: 50px;
-    height: 64px;
-    border-radius: 8px;
+    height: 68px;
+    border-radius: 12px;
     margin-right: 8px;
 
     .date-weekday {
       font-size: 12px;
-      color: #999999;
+      color: #999;
     }
 
     .date-day {
       font-size: 18px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     &.active {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
 
       .date-weekday {
         color: rgba(255, 255, 255, 0.8);
@@ -161,18 +162,8 @@ function goToToday() {
   }
 }
 
-.loading-container {
-  padding: 60px 20px;
-  text-align: center;
-
-  .loading-text {
-    font-size: 14px;
-    color: #999999;
-  }
-}
-
 .meal-list {
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -180,15 +171,15 @@ function goToToday() {
 
 .meal-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .meal-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
+    padding: 14px 16px 0;
 
     .meal-icon {
       font-size: 20px;
@@ -197,7 +188,7 @@ function goToToday() {
     .meal-title {
       font-size: 16px;
       font-weight: bold;
-      color: #FF8C00;
+      color: #FF7A45;
     }
   }
 
@@ -205,20 +196,21 @@ function goToToday() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF9E6;
-    padding: 10px 12px;
-    border-radius: 8px;
+    background-color: #FFF2E8;
+    padding: 12px;
+    margin: 12px 16px 14px;
+    border-radius: 12px;
 
     .dish-image {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
     }
 
     .dish-placeholder {
-      width: 48px;
-      height: 48px;
-      border-radius: 8px;
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
       background-color: #FFE4B5;
       display: flex;
       align-items: center;
@@ -231,18 +223,18 @@ function goToToday() {
 
     .dish-name {
       font-size: 15px;
-      color: #333333;
-      font-weight: 500;
+      color: #222;
+      font-weight: 600;
     }
   }
 
   .meal-empty {
     text-align: center;
-    padding: 8px;
+    padding: 14px 16px;
 
     .empty-text {
       font-size: 14px;
-      color: #999999;
+      color: #999;
     }
   }
 }
@@ -261,7 +253,7 @@ function goToToday() {
 
   .no-plan-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -270,16 +262,16 @@ function goToToday() {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 16px 20px;
+  padding: 16px;
   background-color: #FFFFFF;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
 
   .go-today-btn {
     width: 100%;
-    height: 50px;
-    background-color: #FF8C00;
+    height: 52px;
+    background-color: #FF7A45;
     color: #FFFFFF;
-    border-radius: 12px;
+    border-radius: 24px;
     font-size: 17px;
   }
 }

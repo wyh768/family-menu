@@ -290,9 +290,9 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -304,12 +304,12 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   .title {
     font-size: 22px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .subtitle {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -317,20 +317,21 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   display: flex;
   align-items: center;
   background-color: #FFFFFF;
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 0 16px;
   margin-bottom: 16px;
-  height: 40px;
+  height: 44px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 
   .search-input {
     flex: 1;
-    height: 40px;
+    height: 44px;
     font-size: 14px;
   }
 
   .search-clear {
     font-size: 18px;
-    color: #999999;
+    color: #999;
     padding: 0 4px;
   }
 }
@@ -345,13 +346,13 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   .tab-item {
     flex-shrink: 0;
     padding: 8px 16px;
-    border-radius: 20px;
+    border-radius: 24px;
     font-size: 14px;
-    color: #666666;
+    color: #555;
     background-color: #FFFFFF;
 
     &.active {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
     }
   }
@@ -359,8 +360,8 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
 .add-entry {
   background-color: #FFFFFF;
-  border: 2px dashed #FF8C00;
-  border-radius: 12px;
+  border: 2px dashed #FF7A45;
+  border-radius: 16px;
   padding: 20px;
   display: flex;
   align-items: center;
@@ -370,12 +371,12 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .add-icon {
     font-size: 24px;
-    color: #FF8C00;
+    color: #FF7A45;
   }
 
   .add-text {
     font-size: 15px;
-    color: #FF8C00;
+    color: #FF7A45;
   }
 }
 
@@ -386,9 +387,9 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .toggle-btn {
     font-size: 14px;
-    color: #FF8C00;
+    color: #FF7A45;
     padding: 6px 12px;
-    border-radius: 4px;
+    border-radius: 12px;
   }
 }
 
@@ -400,13 +401,13 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
 .dish-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
   position: relative;
 
   &.editing {
-    border: 2px solid #FF8C00;
+    border: 2px solid #FF7A45;
   }
 
   .sort-arrows {
@@ -420,7 +421,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     .arrow-up, .arrow-down {
       width: 24px;
       height: 24px;
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
       border-radius: 50%;
       display: flex;
@@ -432,14 +433,14 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .dish-image {
     width: 100%;
-    height: 120px;
-    background-color: #F5F5F5;
+    height: 140px;
+    background-color: #F0F0F0;
   }
 
   .dish-image-placeholder {
     width: 100%;
-    height: 120px;
-    background-color: #FFF9E6;
+    height: 140px;
+    background-color: #FFF2E8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -458,15 +459,15 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     .dish-name {
       font-size: 15px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .dish-tag {
       font-size: 12px;
-      color: #FF8C00;
-      background: #FFF9E6;
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: #FF7A45;
+      background: #FFF2E8;
+      padding: 2px 10px;
+      border-radius: 12px;
       align-self: flex-start;
     }
   }
@@ -510,7 +511,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   .empty-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -546,12 +547,12 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
   .modal-title {
     font-size: 17px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .modal-close {
     font-size: 24px;
-    color: #999999;
+    color: #999;
     padding: 0 8px;
   }
 }
@@ -574,7 +575,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
     .upload-placeholder {
       width: 100%;
       height: 100%;
-      background-color: #F5F5F5;
+      background-color: #F7F8FA;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -587,16 +588,16 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
       .upload-text {
         font-size: 14px;
-        color: #999999;
+        color: #999;
       }
     }
   }
 
   .dish-input {
     width: 100%;
-    height: 44px;
-    background-color: #F5F5F5;
-    border-radius: 8px;
+    height: 48px;
+    background-color: #F7F8FA;
+    border-radius: 24px;
     padding: 0 16px;
     font-size: 15px;
     margin-bottom: 16px;
@@ -609,7 +610,7 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
     .select-label {
       font-size: 14px;
-      color: #666666;
+      color: #555;
     }
 
     .select-options {
@@ -618,13 +619,13 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
       .option {
         padding: 6px 16px;
-        border-radius: 16px;
+        border-radius: 24px;
         font-size: 13px;
-        background-color: #F5F5F5;
-        color: #666666;
+        background-color: #F7F8FA;
+        color: #555;
 
         &.active {
-          background-color: #FF8C00;
+          background-color: #FF7A45;
           color: #FFFFFF;
         }
       }
@@ -639,17 +640,17 @@ async function moveDish(dishId: string, direction: 'up' | 'down') {
 
   button {
     flex: 1;
-    height: 44px;
-    border-radius: 8px;
+    height: 48px;
+    border-radius: 24px;
     font-size: 15px;
 
     &.cancel-btn {
-      background-color: #F5F5F5;
-      color: #666666;
+      background-color: #F7F8FA;
+      color: #555;
     }
 
     &.confirm-btn {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
 
       &[disabled] {

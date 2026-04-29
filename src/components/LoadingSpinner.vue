@@ -23,17 +23,17 @@ defineProps<{
 }
 
 .spinner {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border: 3px solid #F0F0F0;
-  border-top-color: #FF8C00;
+  border-top-color: #FF7A45;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 
 .spinner-text {
   font-size: 14px;
-  color: #999999;
+  color: #999;
 }
 
 @keyframes spin {

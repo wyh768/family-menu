@@ -96,9 +96,9 @@ async function handleCreate() {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -110,21 +110,22 @@ async function handleCreate() {
     display: block;
     font-size: 24px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
     margin-bottom: 8px;
   }
 
   .subtitle {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
 .form {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 0 16px;
   margin-bottom: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .form-item {
     padding: 16px 0;
@@ -137,15 +138,15 @@ async function handleCreate() {
     .label {
       display: block;
       font-size: 14px;
-      color: #666666;
+      color: #555;
       margin-bottom: 10px;
     }
 
     .input {
       width: 100%;
-      height: 44px;
-      background-color: #F5F5F5;
-      border-radius: 8px;
+      height: 48px;
+      background-color: #F7F8FA;
+      border-radius: 24px;
       padding: 0 16px;
       font-size: 16px;
     }
@@ -154,10 +155,10 @@ async function handleCreate() {
 
 .create-btn {
   width: 100%;
-  height: 50px;
-  background-color: #FF8C00;
+  height: 52px;
+  background-color: #FF7A45;
   color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 24px;
   font-size: 17px;
   font-weight: 500;
 

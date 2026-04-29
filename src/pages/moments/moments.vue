@@ -303,10 +303,10 @@ function goToDish(dishId?: string) {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   padding-bottom: 80px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -316,24 +316,24 @@ function goToDish(dishId?: string) {
     display: block;
     font-size: 22px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .subtitle {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
 .publish-entry {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .publish-icon {
     font-size: 20px;
@@ -341,7 +341,7 @@ function goToDish(dishId?: string) {
 
   .publish-text {
     font-size: 15px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -353,28 +353,28 @@ function goToDish(dishId?: string) {
 
 .post-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .post-header {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 12px;
+    padding: 16px;
 
     .author-avatar {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background-color: #F5F5F5;
+      background-color: #F0F0F0;
     }
 
     .avatar-placeholder {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -393,32 +393,32 @@ function goToDish(dishId?: string) {
 
       .author-name {
         font-size: 15px;
-        font-weight: 500;
-        color: #333333;
+        font-weight: 600;
+        color: #222;
       }
 
       .post-time {
         font-size: 12px;
-        color: #999999;
+        color: #999;
       }
     }
   }
 
   .post-content {
     font-size: 15px;
-    color: #333333;
+    color: #222;
     line-height: 1.6;
-    margin-bottom: 12px;
+    padding: 0 16px 12px;
   }
 
   .linked-dish {
     display: flex;
     align-items: center;
     gap: 8px;
-    background-color: #FFF9E6;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 12px;
+    background-color: #FFF2E8;
+    padding: 10px 12px;
+    border-radius: 12px;
+    margin: 0 16px 12px;
 
     .dish-icon {
       font-size: 16px;
@@ -426,33 +426,34 @@ function goToDish(dishId?: string) {
 
     .dish-name {
       font-size: 14px;
-      color: #FF8C00;
+      color: #FF7A45;
+      font-weight: 500;
     }
   }
 
   .post-images {
     display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 4px;
+    padding: 0 16px 12px;
 
     .post-image {
-      width: calc(33.33% - 6px);
-      height: 100px;
-      border-radius: 8px;
-      background-color: #F5F5F5;
+      width: calc(33.33% - 3px);
+      height: 120px;
+      border-radius: 10px;
+      background-color: #F0F0F0;
     }
   }
 
   .post-actions {
     display: flex;
     gap: 24px;
-    padding-top: 12px;
+    padding: 14px 16px;
     border-top: 1px solid #F0F0F0;
 
     .action-btn {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
 
       .action-icon {
         font-size: 18px;
@@ -460,14 +461,14 @@ function goToDish(dishId?: string) {
 
       .action-count {
         font-size: 13px;
-        color: #999999;
+        color: #999;
       }
     }
   }
 
   .comment-list {
-    margin-top: 12px;
-    padding-top: 12px;
+    padding: 12px 16px 16px;
+    background-color: #F7F8FA;
     border-top: 1px solid #F0F0F0;
 
     .comment-item {
@@ -475,19 +476,19 @@ function goToDish(dishId?: string) {
 
       .comment-author {
         font-size: 13px;
-        color: #FF8C00;
+        color: #FF7A45;
         font-weight: 500;
       }
 
       .comment-content {
         font-size: 13px;
-        color: #666666;
+        color: #555;
       }
     }
 
     .more-comments {
       font-size: 12px;
-      color: #999999;
+      color: #999;
     }
   }
 }
@@ -506,7 +507,7 @@ function goToDish(dishId?: string) {
 
   .empty-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -542,12 +543,12 @@ function goToDish(dishId?: string) {
   .modal-title {
     font-size: 17px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .modal-close {
     font-size: 24px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -561,8 +562,8 @@ function goToDish(dishId?: string) {
     height: 120px;
     font-size: 15px;
     padding: 12px;
-    background-color: #F8F8F8;
-    border-radius: 8px;
+    background-color: #F7F8FA;
+    border-radius: 12px;
     margin-bottom: 16px;
   }
 
@@ -580,7 +581,7 @@ function goToDish(dishId?: string) {
       .preview-image {
         width: 100%;
         height: 100%;
-        border-radius: 8px;
+        border-radius: 10px;
       }
 
       .remove-btn {
@@ -602,8 +603,8 @@ function goToDish(dishId?: string) {
     .add-image {
       width: 80px;
       height: 80px;
-      background-color: #F5F5F5;
-      border-radius: 8px;
+      background-color: #F7F8FA;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -612,12 +613,12 @@ function goToDish(dishId?: string) {
 
       .add-icon {
         font-size: 24px;
-        color: #999999;
+        color: #999;
       }
 
       .add-text {
         font-size: 12px;
-        color: #999999;
+        color: #999;
       }
     }
   }
@@ -627,8 +628,8 @@ function goToDish(dishId?: string) {
     align-items: center;
     gap: 8px;
     padding: 12px;
-    background-color: #F8F8F8;
-    border-radius: 8px;
+    background-color: #F7F8FA;
+    border-radius: 12px;
 
     .link-icon {
       font-size: 16px;
@@ -636,10 +637,10 @@ function goToDish(dishId?: string) {
 
     .link-text {
       font-size: 14px;
-      color: #333333;
+      color: #222;
 
       &.placeholder {
-        color: #999999;
+        color: #999;
       }
     }
   }
@@ -651,10 +652,10 @@ function goToDish(dishId?: string) {
 
   .publish-btn {
     width: 100%;
-    height: 44px;
-    background-color: #FF8C00;
+    height: 48px;
+    background-color: #FF7A45;
     color: #FFFFFF;
-    border-radius: 8px;
+    border-radius: 24px;
     font-size: 16px;
 
     &[disabled] {
@@ -671,26 +672,26 @@ function goToDish(dishId?: string) {
   left: 0;
   right: 0;
   background-color: #FFFFFF;
-  padding: 12px 20px;
+  padding: 12px 16px;
   display: flex;
   gap: 12px;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
 
   .comment-input {
     flex: 1;
-    height: 40px;
-    background-color: #F5F5F5;
-    border-radius: 20px;
+    height: 44px;
+    background-color: #F7F8FA;
+    border-radius: 24px;
     padding: 0 16px;
     font-size: 14px;
   }
 
   .send-btn {
     width: 70px;
-    height: 40px;
-    background-color: #FF8C00;
+    height: 44px;
+    background-color: #FF7A45;
     color: #FFFFFF;
-    border-radius: 20px;
+    border-radius: 24px;
     font-size: 14px;
   }
 }

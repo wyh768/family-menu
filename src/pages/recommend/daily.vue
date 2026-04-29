@@ -178,13 +178,13 @@ async function acceptAll() {
 <style lang="scss" scoped>
 .container {
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
   padding-bottom: 100px;
 }
 
 .header {
-  background: linear-gradient(135deg, #FF8C00 0%, #FFB347 100%);
-  padding: 30px 20px;
+  background: linear-gradient(135deg, #FF7A45 0%, #FFB347 100%);
+  padding: 30px 16px;
   text-align: center;
 
   .title {
@@ -201,25 +201,16 @@ async function acceptAll() {
   }
 }
 
-.loading-container {
-  padding: 60px 20px;
-  text-align: center;
-
-  .loading-text {
-    font-size: 14px;
-    color: #999999;
-  }
-}
-
 .recommend-list {
-  padding: 20px;
+  padding: 16px;
 }
 
 .meal-section {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px;
   margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .meal-header {
     display: flex;
@@ -234,7 +225,7 @@ async function acceptAll() {
     .meal-title {
       font-size: 18px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
   }
 }
@@ -244,22 +235,22 @@ async function acceptAll() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF9E6;
+    background-color: #FFF2E8;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     margin-bottom: 12px;
 
     .dish-image {
-      width: 64px;
-      height: 64px;
-      border-radius: 8px;
-      background-color: #EEEEEE;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      background-color: #F0F0F0;
     }
 
     .dish-image-placeholder {
-      width: 64px;
-      height: 64px;
-      border-radius: 8px;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
       background-color: #FFE4B5;
       display: flex;
       align-items: center;
@@ -272,8 +263,8 @@ async function acceptAll() {
 
     .dish-name {
       font-size: 16px;
-      font-weight: 500;
-      color: #333333;
+      font-weight: 600;
+      color: #222;
       flex: 1;
     }
   }
@@ -284,8 +275,8 @@ async function acceptAll() {
 
     button {
       flex: 1;
-      height: 40px;
-      border-radius: 8px;
+      height: 44px;
+      border-radius: 24px;
       font-size: 14px;
       display: flex;
       align-items: center;
@@ -294,7 +285,7 @@ async function acceptAll() {
     }
 
     .accept-btn, .accepted-btn {
-      background-color: #FF8C00;
+      background-color: #FF7A45;
       color: #FFFFFF;
     }
 
@@ -304,8 +295,8 @@ async function acceptAll() {
 
     .change-btn {
       background-color: #FFFFFF;
-      color: #FF8C00;
-      border: 1px solid #FF8C00;
+      color: #FF7A45;
+      border: 1.5px solid #FF7A45;
     }
   }
 }
@@ -324,7 +315,7 @@ async function acceptAll() {
 
   .empty-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -333,27 +324,27 @@ async function acceptAll() {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 16px 20px;
+  padding: 16px;
   background-color: #FFFFFF;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
 
   button {
     width: 100%;
-    height: 50px;
-    border-radius: 12px;
+    height: 52px;
+    border-radius: 24px;
     font-size: 17px;
     font-weight: 500;
   }
 
   .accept-all-btn {
-    background-color: #FF8C00;
+    background-color: #FF7A45;
     color: #FFFFFF;
   }
 
   .regenerate-btn {
     background-color: #FFFFFF;
-    color: #FF8C00;
-    border: 1px solid #FF8C00;
+    color: #FF7A45;
+    border: 1.5px solid #FF7A45;
   }
 }
 </style>

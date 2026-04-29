@@ -148,9 +148,9 @@ function goToWeekPlan() {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -162,10 +162,11 @@ function goToWeekPlan() {
     gap: 12px;
 
     .avatar {
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background-color: #FFF9E6;
+      background-color: #FFF2E8;
+      border: 2px solid #FFF2E8;
     }
 
     .user-text {
@@ -174,61 +175,62 @@ function goToWeekPlan() {
       gap: 4px;
 
       .greeting {
-        font-size: 18px;
+        font-size: 20px;
         font-weight: bold;
-        color: #333333;
+        color: #222;
       }
 
       .family-name {
         font-size: 12px;
-        color: #FF8C00;
-        background: #FFF9E6;
-        padding: 2px 8px;
-        border-radius: 4px;
+        color: #FF7A45;
+        background: #FFF2E8;
+        padding: 2px 10px;
+        border-radius: 12px;
         align-self: flex-start;
       }
     }
   }
 
   .header-title {
-    font-size: 20px;
+    font-size: 22px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 }
 
 .no-family-tip {
   background-color: #FFFFFF;
-  border-radius: 12px;
-  padding: 30px 20px;
+  border-radius: 16px;
+  padding: 40px 20px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .tip-text {
     font-size: 16px;
-    color: #666666;
+    color: #555;
   }
 
   .create-btn, .join-btn {
     width: 200px;
-    height: 44px;
-    line-height: 44px;
-    border-radius: 8px;
+    height: 48px;
+    line-height: 48px;
+    border-radius: 24px;
     font-size: 15px;
   }
 
   .create-btn {
-    background-color: #FF8C00;
+    background-color: #FF7A45;
     color: #FFFFFF;
   }
 
   .join-btn {
     background-color: #FFFFFF;
-    color: #FF8C00;
-    border: 1px solid #FF8C00;
+    color: #FF7A45;
+    border: 1.5px solid #FF7A45;
   }
 }
 
@@ -244,12 +246,12 @@ function goToWeekPlan() {
     .section-title {
       font-size: 18px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .date-text {
       font-size: 14px;
-      color: #999999;
+      color: #999;
     }
   }
 }
@@ -257,70 +259,73 @@ function goToWeekPlan() {
 .meal-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .meal-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .meal-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
+    padding: 14px 16px 0;
 
     .meal-icon {
-      font-size: 20px;
+      font-size: 22px;
     }
 
     .meal-title {
       font-size: 16px;
       font-weight: bold;
-      color: #FF8C00;
+      color: #FF7A45;
     }
   }
 
   .meal-content {
+    padding: 12px 16px 14px;
+
     .meal-desc {
       font-size: 14px;
-      color: #999999;
+      color: #999;
     }
 
     .selected-dish {
       display: flex;
       align-items: center;
       gap: 12px;
-      background-color: #FFF9E6;
-      padding: 10px 12px;
-      border-radius: 8px;
+      background-color: #FFF2E8;
+      padding: 12px;
+      border-radius: 12px;
 
       .dish-image {
-        width: 48px;
-        height: 48px;
-        border-radius: 8px;
-        background-color: #EEEEEE;
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        background-color: #F0F0F0;
       }
 
       .dish-name {
         font-size: 15px;
-        color: #333333;
-        font-weight: 500;
+        color: #222;
+        font-weight: 600;
       }
     }
   }
 }
 
 .recommend-entry {
-  background: linear-gradient(135deg, #FF8C00 0%, #FFB347 100%);
-  border-radius: 12px;
-  padding: 16px 20px;
+  background: linear-gradient(135deg, #FF7A45 0%, #FFB347 100%);
+  border-radius: 16px;
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin-top: 20px;
+  box-shadow: 0 6px 20px rgba(255, 122, 69, 0.25);
 
   .recommend-icon {
     font-size: 28px;
@@ -352,13 +357,13 @@ function goToWeekPlan() {
 
 .week-entry {
   background-color: #FFFFFF;
-  border-radius: 12px;
-  padding: 16px 20px;
+  border-radius: 16px;
+  padding: 18px 20px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  gap: 14px;
+  margin-top: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .week-icon {
     font-size: 28px;
@@ -373,12 +378,12 @@ function goToWeekPlan() {
     .week-title {
       font-size: 16px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .week-desc {
       font-size: 12px;
-      color: #999999;
+      color: #999;
     }
   }
 

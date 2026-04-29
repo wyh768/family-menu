@@ -157,9 +157,9 @@ async function submitOrder() {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .header {
@@ -169,13 +169,13 @@ async function submitOrder() {
     display: block;
     font-size: 22px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
     margin-bottom: 4px;
   }
 
   .subtitle {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -187,25 +187,25 @@ async function submitOrder() {
 
 .dish-card {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .dish-image {
-    width: 64px;
-    height: 64px;
-    border-radius: 8px;
-    background-color: #F5F5F5;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    background-color: #F0F0F0;
   }
 
   .dish-image-placeholder {
-    width: 64px;
-    height: 64px;
-    border-radius: 8px;
-    background-color: #FFF9E6;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    background-color: #FFF2E8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -224,25 +224,25 @@ async function submitOrder() {
     .dish-name {
       font-size: 16px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
 
     .dish-tag {
       font-size: 12px;
-      color: #FF8C00;
-      background: #FFF9E6;
-      padding: 2px 8px;
-      border-radius: 4px;
+      color: #FF7A45;
+      background: #FFF2E8;
+      padding: 2px 10px;
+      border-radius: 12px;
       align-self: flex-start;
     }
   }
 
   .order-btn {
     width: 70px;
-    height: 36px;
-    background-color: #FF8C00;
+    height: 40px;
+    background-color: #FF7A45;
     color: #FFFFFF;
-    border-radius: 8px;
+    border-radius: 24px;
     font-size: 14px;
   }
 }
@@ -261,7 +261,7 @@ async function submitOrder() {
 
   .empty-text {
     font-size: 14px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -297,12 +297,12 @@ async function submitOrder() {
   .modal-title {
     font-size: 17px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .modal-close {
     font-size: 24px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -313,21 +313,21 @@ async function submitOrder() {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: #FFF9E6;
+    background-color: #FFF2E8;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     margin-bottom: 20px;
 
     .selected-image {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
     }
 
     .selected-name {
       font-size: 16px;
       font-weight: bold;
-      color: #333333;
+      color: #222;
     }
   }
 
@@ -337,23 +337,23 @@ async function submitOrder() {
     .label {
       display: block;
       font-size: 14px;
-      color: #666666;
+      color: #555;
       margin-bottom: 8px;
     }
 
     .picker {
-      background-color: #F5F5F5;
-      border-radius: 8px;
+      background-color: #F7F8FA;
+      border-radius: 12px;
       padding: 12px 16px;
       font-size: 15px;
-      color: #333333;
+      color: #222;
     }
 
     .message-input {
       width: 100%;
       height: 80px;
-      background-color: #F5F5F5;
-      border-radius: 8px;
+      background-color: #F7F8FA;
+      border-radius: 12px;
       padding: 12px 16px;
       font-size: 14px;
     }
@@ -367,18 +367,18 @@ async function submitOrder() {
 
   button {
     flex: 1;
-    height: 44px;
-    border-radius: 8px;
+    height: 48px;
+    border-radius: 24px;
     font-size: 15px;
   }
 
   .cancel-btn {
-    background-color: #F5F5F5;
-    color: #666666;
+    background-color: #F7F8FA;
+    color: #555;
   }
 
   .confirm-btn {
-    background-color: #FF8C00;
+    background-color: #FF7A45;
     color: #FFFFFF;
   }
 }

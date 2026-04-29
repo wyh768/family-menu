@@ -189,20 +189,20 @@ function showAbout() {
 
 <style lang="scss" scoped>
 .container {
-  padding: 20px;
+  padding: 16px;
   min-height: 100vh;
-  background-color: #F8F8F8;
+  background-color: #F7F8FA;
 }
 
 .user-card {
-  background: linear-gradient(135deg, #FF8C00 0%, #FFB347 100%);
+  background: linear-gradient(135deg, #FF7A45 0%, #FFB347 100%);
   border-radius: 16px;
   padding: 24px 20px;
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.2);
+  box-shadow: 0 6px 20px rgba(255, 122, 69, 0.25);
 
   .avatar-wrap {
     width: 64px;
@@ -222,7 +222,7 @@ function showAbout() {
     .avatar-text {
       font-size: 24px;
       font-weight: bold;
-      color: #FF8C00;
+      color: #FF7A45;
     }
   }
 
@@ -255,10 +255,10 @@ function showAbout() {
     .action-card {
       flex: 1;
       background-color: #FFFFFF;
-      border-radius: 12px;
-      padding: 20px 16px;
+      border-radius: 16px;
+      padding: 24px 16px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
       .action-icon {
         display: block;
@@ -270,13 +270,13 @@ function showAbout() {
         display: block;
         font-size: 15px;
         font-weight: bold;
-        color: #333333;
+        color: #222;
         margin-bottom: 4px;
       }
 
       .action-desc {
         font-size: 12px;
-        color: #999999;
+        color: #999;
       }
     }
   }
@@ -289,7 +289,7 @@ function showAbout() {
     display: block;
     font-size: 16px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
     margin-bottom: 12px;
     padding-left: 4px;
   }
@@ -297,9 +297,9 @@ function showAbout() {
 
 .menu-list {
   background-color: #FFFFFF;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 0 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
 
   .menu-item {
     display: flex;
@@ -319,12 +319,12 @@ function showAbout() {
     .item-text {
       flex: 1;
       font-size: 15px;
-      color: #333333;
+      color: #222;
     }
 
     .item-extra {
       font-size: 13px;
-      color: #999999;
+      color: #999;
       margin-right: 8px;
     }
 
@@ -367,12 +367,12 @@ function showAbout() {
   .modal-title {
     font-size: 17px;
     font-weight: bold;
-    color: #333333;
+    color: #222;
   }
 
   .modal-close {
     font-size: 24px;
-    color: #999999;
+    color: #999;
   }
 }
 
@@ -382,13 +382,13 @@ function showAbout() {
 
   .invite-label {
     font-size: 14px;
-    color: #666666;
+    color: #555;
     margin-bottom: 16px;
     display: block;
   }
 
   .invite-code-box {
-    background-color: #FFF9E6;
+    background-color: #FFF2E8;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 16px;
@@ -396,17 +396,17 @@ function showAbout() {
     .invite-code {
       font-size: 32px;
       font-weight: bold;
-      color: #FF8C00;
+      color: #FF7A45;
       letter-spacing: 8px;
     }
   }
 
   .copy-btn {
     width: 100%;
-    height: 44px;
-    background-color: #FF8C00;
+    height: 48px;
+    background-color: #FF7A45;
     color: #FFFFFF;
-    border-radius: 8px;
+    border-radius: 24px;
     font-size: 15px;
   }
 }
