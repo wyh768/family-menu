@@ -25,9 +25,14 @@ exports.main = async (event, context) => {
       }
     } else if (type === 'image') {
       // 图片内容安全检测
+      // 根据传入的format确定contentType，默认jpg
+      const contentType = event.format === 'png' ? 'image/png'
+        : event.format === 'webp' ? 'image/webp'
+        : 'image/jpeg'
+
       const result = await cloud.openapi.security.imgSecCheck({
         media: {
-          contentType: 'image/png',
+          contentType: contentType,
           value: Buffer.from(content, 'base64')
         }
       })

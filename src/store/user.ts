@@ -1,16 +1,53 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { UserService } from '@/services/user.service'
 import { FamilyService } from '@/services/family.service'
 import type { User, Family } from '@/types'
 
+const STORAGE_KEY_USER = 'family_menu_user'
+const STORAGE_KEY_FAMILY = 'family_menu_family'
+
 export const useUserStore = defineStore('user', () => {
-  // 状态
   const userInfo = ref<User | null>(null)
   const familyInfo = ref<Family | null>(null)
   const isLoggedIn = computed(() => !!userInfo.value)
   const hasFamily = computed(() => !!userInfo.value?.familyId)
   const isLoading = ref(false)
+
+  // 登录成功或家庭信息变更时自动缓存到本地
+  watch(userInfo, (val) => {
+    if (val) {
+      uni.setStorageSync(STORAGE_KEY_USER, val)
+    } else {
+      uni.removeStorageSync(STORAGE_KEY_USER)
+    }
+  }, { deep: true })
+
+  watch(familyInfo, (val) => {
+    if (val) {
+      uni.setStorageSync(STORAGE_KEY_FAMILY, val)
+    } else {
+      uni.removeStorageSync(STORAGE_KEY_FAMILY)
+    }
+  }, { deep: true })
+
+  /**
+   * 从本地缓存恢复用户状态
+   */
+  function restoreFromCache(): boolean {
+    try {
+      const cachedUser = uni.getStorageSync(STORAGE_KEY_USER)
+      const cachedFamily = uni.getStorageSync(STORAGE_KEY_FAMILY)
+      if (cachedUser) {
+        userInfo.value = cachedUser
+        familyInfo.value = cachedFamily || null
+        return true
+      }
+    } catch (error) {
+      console.error('恢复缓存失败:', error)
+    }
+    return false
+  }
 
   /**
    * 用户登录
@@ -21,7 +58,6 @@ export const useUserStore = defineStore('user', () => {
       const user = await UserService.login({ nickName, avatarUrl })
       if (user) {
         userInfo.value = user
-        // 如果用户有家庭，获取家庭信息
         if (user.familyId) {
           await fetchFamilyInfo(user.familyId)
         }
@@ -63,13 +99,11 @@ export const useUserStore = defineStore('user', () => {
       })
 
       if (familyId) {
-        // 更新用户的familyId
-        await UserService.updateUser(userInfo.value._id, { familyId })
-        userInfo.value.familyId = familyId
-
-        // 获取家庭信息
+        const success = await UserService.updateUser(userInfo.value._id, { familyId })
+        if (success) {
+          userInfo.value.familyId = familyId
+        }
         await fetchFamilyInfo(familyId)
-
         return familyId
       }
       return null
@@ -96,11 +130,10 @@ export const useUserStore = defineStore('user', () => {
       })
 
       if (result.success && result.familyId) {
-        // 更新用户的familyId
-        await UserService.updateUser(userInfo.value._id, { familyId: result.familyId })
-        userInfo.value.familyId = result.familyId
-
-        // 获取家庭信息
+        const success = await UserService.updateUser(userInfo.value._id, { familyId: result.familyId })
+        if (success) {
+          userInfo.value.familyId = result.familyId
+        }
         await fetchFamilyInfo(result.familyId)
       }
 
@@ -152,14 +185,13 @@ export const useUserStore = defineStore('user', () => {
   }
 
   return {
-    // 状态
     userInfo,
     familyInfo,
     isLoggedIn,
     hasFamily,
     isLoading,
-    // 方法
     login,
+    restoreFromCache,
     fetchFamilyInfo,
     createFamily,
     joinFamily,

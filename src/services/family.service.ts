@@ -1,4 +1,4 @@
-import { getDatabase, serverDate } from './cloud'
+import { getDatabase, serverDate, callCloud } from './cloud'
 import type { Family, FamilyMember, CreateFamilyParams, JoinFamilyParams, UpdateMemberRoleParams } from '@/types'
 
 const COLLECTION = 'Families'
@@ -133,6 +133,12 @@ export class FamilyService {
         }
       })
 
+      // 同步更新 User 文档的 role（通过云函数）
+      await callCloud({
+        name: 'update_user',
+        data: { role: params.role }
+      })
+
       return true
     } catch (error) {
       console.error('更新成员角色失败:', error)
@@ -169,6 +175,45 @@ export class FamilyService {
       return true
     } catch (error) {
       console.error('退出家庭失败:', error)
+      return false
+    }
+    // #endif
+    return false
+  }
+
+  /**
+   * 大厨移除成员
+   */
+  static async removeMember(familyId: string, targetUserId: string, operatorId: string): Promise<boolean> {
+    // #ifdef MP-WEIXIN
+    const db = getDatabase()
+    try {
+      const family = await this.getFamilyById(familyId)
+      if (!family) return false
+
+      // 只有创建者可以移除成员，且不能移除自己
+      if (family.creatorId !== operatorId || targetUserId === operatorId) {
+        return false
+      }
+
+      const members = family.members.filter(m => m.userId !== targetUserId)
+
+      await db.collection(COLLECTION).doc(familyId).update({
+        data: {
+          members,
+          updateTime: serverDate()
+        }
+      })
+
+      // 同时清除被移除用户的familyId和role（通过云函数）
+      await callCloud({
+        name: 'update_user',
+        data: { familyId: null, role: 'member' }
+      })
+
+      return true
+    } catch (error) {
+      console.error('移除成员失败:', error)
       return false
     }
     // #endif

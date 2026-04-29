@@ -47,19 +47,17 @@ export class UserService {
   }
 
   /**
-   * 更新用户信息
+   * 更新用户信息（通过云函数，绕过客户端权限限制）
    */
   static async updateUser(userId: string, params: UpdateUserParams): Promise<boolean> {
     // #ifdef MP-WEIXIN
-    const db = getDatabase()
     try {
-      await db.collection(COLLECTION).doc(userId).update({
-        data: {
-          ...params,
-          updateTime: serverDate()
-        }
+      const result = await callCloud({
+        name: 'update_user',
+        data: params
       })
-      return true
+
+      return result.success === true
     } catch (error) {
       console.error('更新用户信息失败:', error)
       return false

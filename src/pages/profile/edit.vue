@@ -66,6 +66,9 @@ async function chooseAvatar() {
         uni.showToast({ title: '头像图片不合规', icon: 'none' })
         return
       }
+      if (imageCheck.error) {
+        uni.showToast({ title: imageCheck.error, icon: 'none' })
+      }
 
       localAvatarPath.value = path
       avatarUrl.value = path

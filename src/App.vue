@@ -12,10 +12,13 @@ onLaunch(async () => {
   initCloud()
   console.log('云开发初始化完成')
 
+  // 先从本地缓存恢复，让页面立刻显示正确状态
+  userStore.restoreFromCache()
+
   // 等待云开发初始化完成
   await new Promise(resolve => setTimeout(resolve, 500))
 
-  // 自动登录
+  // 云端登录刷新最新数据
   try {
     const success = await userStore.login()
     if (success) {

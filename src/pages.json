@@ -37,6 +37,12 @@
       }
     },
     {
+      "path": "pages/family/members",
+      "style": {
+        "navigationBarTitleText": "家庭成员"
+      }
+    },
+    {
       "path": "pages/dish/detail",
       "style": {
         "navigationBarTitleText": "菜品详情"

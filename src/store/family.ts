@@ -118,6 +118,44 @@ export const useFamilyStore = defineStore('family', () => {
     return familyInfo.value?.creatorId === userId
   }
 
+  /**
+   * 移除成员（仅大厨可操作）
+   */
+  async function removeMember(targetUserId: string): Promise<boolean> {
+    const userStore = useUserStore()
+    const userInfo = userStore.userInfo
+    const familyId = userInfo?.familyId
+
+    if (!userInfo || !familyId) return false
+
+    const success = await FamilyService.removeMember(familyId, targetUserId, userInfo._id)
+    if (success) {
+      await fetchFamilyInfo(familyId)
+    }
+    return success
+  }
+
+  /**
+   * 升级成员为大厨
+   */
+  async function promoteMember(targetUserId: string): Promise<boolean> {
+    const userStore = useUserStore()
+    const userInfo = userStore.userInfo
+    const familyId = userInfo?.familyId
+
+    if (!userInfo || !familyId) return false
+
+    const success = await FamilyService.updateMemberRole({
+      familyId,
+      userId: targetUserId,
+      role: 'chef'
+    })
+    if (success) {
+      await fetchFamilyInfo(familyId)
+    }
+    return success
+  }
+
   return {
     familyInfo,
     isLoading,
@@ -126,6 +164,8 @@ export const useFamilyStore = defineStore('family', () => {
     joinFamily,
     getInviteCode,
     getMembers,
-    isChef
+    isChef,
+    removeMember,
+    promoteMember
   }
 })

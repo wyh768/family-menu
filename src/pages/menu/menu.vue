@@ -208,6 +208,9 @@ async function chooseImage() {
         uni.showToast({ title: '图片内容不合规', icon: 'none' })
         return
       }
+      if (imageCheck.error) {
+        uni.showToast({ title: imageCheck.error, icon: 'none' })
+      }
 
       newDishImage.value = localPath
 

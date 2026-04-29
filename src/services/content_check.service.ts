@@ -22,15 +22,31 @@ export class ContentCheckService {
 
   static async checkImage(filePath: string): Promise<ContentCheckResult> {
     // #ifdef MP-WEIXIN
-    const fs = wx.getFileSystemManager()
-    const base64 = fs.readFileSync(filePath, 'base64') as string
-    const result = await callCloud<{ pass: boolean }>({
-      name: 'content_check',
-      data: { content: base64, type: 'image' }
-    })
-    return {
-      pass: result.success && result.data?.pass === true,
-      error: result.error
+    try {
+      const fs = wx.getFileSystemManager()
+      const base64 = fs.readFileSync(filePath, 'base64') as string
+
+      // 根据文件后缀判断格式
+      const ext = filePath.split('.').pop()?.toLowerCase() || 'jpg'
+      const format = ext === 'png' ? 'png' : ext === 'webp' ? 'webp' : 'jpg'
+
+      const result = await callCloud<{ pass: boolean }>({
+        name: 'content_check',
+        data: { content: base64, type: 'image', format }
+      })
+
+      if (result.success) {
+        return {
+          pass: result.data?.pass === true,
+          error: result.data?.pass === true ? undefined : '图片内容不合规'
+        }
+      }
+
+      // API调用失败时，不直接判定为不合规，返回pass=true让用户可以继续操作
+      return { pass: true, error: '审核服务暂时不可用，已跳过审核' }
+    } catch (error) {
+      console.error('图片审核异常:', error)
+      return { pass: true, error: '审核服务暂时不可用，已跳过审核' }
     }
     // #endif
     return { pass: true }
