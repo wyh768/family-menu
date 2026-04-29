@@ -195,14 +195,14 @@ function showAbout() {
 }
 
 .user-card {
-  background: linear-gradient(135deg, #C2185B 0%, #FF6B3D 50%, #FFC928 100%);
+  background: linear-gradient(135deg, #D4627A 0%, #F08C55 50%, #FFD166 100%);
   border-radius: 16px;
   padding: 24px 20px;
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(194, 24, 91, 0.2);
+  box-shadow: 0 6px 20px rgba(212, 98, 122, 0.15);
 
   .avatar-wrap {
     width: 64px;
@@ -222,7 +222,7 @@ function showAbout() {
     .avatar-text {
       font-size: 24px;
       font-weight: bold;
-      color: #FF6B3D;
+      color: #F08C55;
     }
   }
 
@@ -388,7 +388,7 @@ function showAbout() {
   }
 
   .invite-code-box {
-    background-color: #FFF0EB;
+    background-color: #FFF3ED;
     border-radius: 12px;
     padding: 20px;
     margin-bottom: 16px;
@@ -396,7 +396,7 @@ function showAbout() {
     .invite-code {
       font-size: 32px;
       font-weight: bold;
-      color: #FF6B3D;
+      color: #F08C55;
       letter-spacing: 8px;
     }
   }
@@ -404,7 +404,7 @@ function showAbout() {
   .copy-btn {
     width: 100%;
     height: 48px;
-    background: linear-gradient(135deg, #C2185B, #FF6B3D);
+    background: linear-gradient(135deg, #D4627A, #F08C55);
     color: #FFFFFF;
     border-radius: 24px;
     font-size: 15px;

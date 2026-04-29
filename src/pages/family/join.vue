@@ -155,7 +155,7 @@ function goToCreate() {
 .join-btn {
   width: 100%;
   height: 52px;
-  background: linear-gradient(135deg, #C2185B, #FF6B3D);
+  background: linear-gradient(135deg, #D4627A, #F08C55);
   color: #FFFFFF;
   border-radius: 24px;
   font-size: 17px;
@@ -181,8 +181,8 @@ function goToCreate() {
   width: 100%;
   height: 52px;
   background-color: #FFFFFF;
-  color: #FF6B3D;
-  border: 1.5px solid #FF6B3D;
+  color: #F08C55;
+  border: 1.5px solid #F08C55;
   border-radius: 24px;
   font-size: 17px;
   font-weight: 500;

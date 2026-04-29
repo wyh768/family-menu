@@ -136,7 +136,7 @@ function handleShare() {
   .dish-image-placeholder {
     width: 100%;
     height: 100%;
-    background-color: #FFF0EB;
+    background-color: #FFF3ED;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -166,8 +166,8 @@ function handleShare() {
 
     .dish-tag {
       font-size: 12px;
-      color: #FF6B3D;
-      background: #FFF0EB;
+      color: #F08C55;
+      background: #FFF3ED;
       padding: 4px 10px;
       border-radius: 12px;
     }
@@ -207,14 +207,14 @@ function handleShare() {
     }
 
     .order-btn {
-      background: linear-gradient(135deg, #C2185B, #FF6B3D);
+      background: linear-gradient(135deg, #D4627A, #F08C55);
       color: #FFFFFF;
     }
 
     .share-btn {
       background-color: #FFFFFF;
-      color: #FF6B3D;
-      border: 1.5px solid #FF6B3D;
+      color: #F08C55;
+      border: 1.5px solid #F08C55;
     }
   }
 }
@@ -241,7 +241,7 @@ function handleShare() {
     padding: 8px 0;
 
     .ingredient-dot {
-      color: #FF6B3D;
+      color: #F08C55;
       font-size: 16px;
     }
 
@@ -268,7 +268,7 @@ function handleShare() {
     .step-number {
       width: 24px;
       height: 24px;
-      background: linear-gradient(135deg, #C2185B, #FF6B3D);
+      background: linear-gradient(135deg, #D4627A, #F08C55);
       color: #FFFFFF;
       border-radius: 50%;
       font-size: 14px;
