@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { FamilyService } from '@/services/family.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { useUserStore } from './user'
 import type { Family } from '@/types'
 
@@ -14,7 +15,18 @@ export const useFamilyStore = defineStore('family', () => {
   async function fetchFamilyInfo(familyId: string) {
     isLoading.value = true
     try {
-      familyInfo.value = await FamilyService.getFamilyById(familyId)
+      const rawFamily = await FamilyService.getFamilyById(familyId)
+      if (rawFamily) {
+        const avatarUrls = rawFamily.members.map(m => m.userAvatar).filter(Boolean) as string[]
+        const urlMap = await resolveCloudUrls(avatarUrls)
+        familyInfo.value = {
+          ...rawFamily,
+          members: rawFamily.members.map(m => ({
+            ...m,
+            userAvatar: m.userAvatar ? (urlMap.get(m.userAvatar) || m.userAvatar) : m.userAvatar
+          }))
+        }
+      }
     } catch (error) {
       console.error('获取家庭信息失败:', error)
     } finally {
@@ -115,7 +127,8 @@ export const useFamilyStore = defineStore('family', () => {
    * 检查是否是大厨
    */
   function isChef(userId: string): boolean {
-    return familyInfo.value?.creatorId === userId
+    const member = familyInfo.value?.members.find(m => m.userId === userId)
+    return member?.role === 'chef'
   }
 
   /**

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { PostService } from '@/services/post.service'
 import { ContentCheckService } from '@/services/content_check.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { useUserStore } from './user'
 import type { Post, CreatePostParams } from '@/types'
 
@@ -24,7 +25,22 @@ export const usePostStore = defineStore('post', () => {
 
     isLoading.value = true
     try {
-      posts.value = await PostService.getPosts(familyId)
+      const rawPosts = await PostService.getPosts(familyId)
+      const allUrls = rawPosts.flatMap(p => [
+        ...p.images,
+        p.authorAvatar,
+        ...(p.comments?.map(c => c.userAvatar) || [])
+      ]).filter(Boolean) as string[]
+      const urlMap = await resolveCloudUrls(allUrls)
+      posts.value = rawPosts.map(p => ({
+        ...p,
+        images: p.images.map(img => urlMap.get(img) || img),
+        authorAvatar: p.authorAvatar ? (urlMap.get(p.authorAvatar) || p.authorAvatar) : p.authorAvatar,
+        comments: p.comments?.map(c => ({
+          ...c,
+          userAvatar: c.userAvatar ? (urlMap.get(c.userAvatar) || c.userAvatar) : c.userAvatar
+        }))
+      }))
     } catch (error) {
       console.error('获取动态失败:', error)
     } finally {

@@ -203,14 +203,6 @@ async function choosePostImage() {
 
     if (res.tempFilePaths) {
       for (const path of res.tempFilePaths) {
-        const imageCheck = await ContentCheckService.checkImage(path)
-        if (!imageCheck.pass) {
-          uni.showToast({ title: '图片内容不合规', icon: 'none' })
-          continue
-        }
-        if (imageCheck.error) {
-          uni.showToast({ title: imageCheck.error, icon: 'none' })
-        }
         newPostImages.value.push(path)
         const fileID = await UploadService.uploadPostImage(path)
         if (fileID) {

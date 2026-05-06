@@ -54,25 +54,30 @@ export class DishService {
     const db = getDatabase()
     const now = serverDate()
 
-    const { _id } = await db.collection(COLLECTION).add({
-      data: {
-        name: params.name,
-        image: params.image || '',
-        tag: params.tag || '',
-        category: params.category || 'regular',
-        ingredients: params.ingredients || [],
-        steps: params.steps || [],
-        creatorId: params.creatorId,
-        creatorName: params.creatorName || '',
-        familyId: params.familyId,
-        likes: 0,
-        orders: 0,
-        createTime: now,
-        updateTime: now
-      }
-    })
+    try {
+      const { _id } = await db.collection(COLLECTION).add({
+        data: {
+          name: params.name,
+          image: params.image || '',
+          tag: params.tag || '',
+          category: params.category || 'regular',
+          ingredients: params.ingredients || [],
+          steps: params.steps || [],
+          creatorId: params.creatorId,
+          creatorName: params.creatorName || '',
+          familyId: params.familyId,
+          likes: 0,
+          orders: 0,
+          createTime: now,
+          updateTime: now
+        }
+      })
 
-    return _id
+      return _id
+    } catch (error: any) {
+      console.error('创建菜品DB写入失败:', error)
+      return null
+    }
     // #endif
     return null
   }

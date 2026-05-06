@@ -77,6 +77,7 @@
 import { ref, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { DishService } from '@/services/dish.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { useUserStore } from '@/store/user'
 import type { Dish, DishCategory } from '@/types'
 
@@ -95,7 +96,13 @@ async function fetchDish() {
   if (!dishId.value) return
 
   const data = await DishService.getDishById(dishId.value)
-  dish.value = data
+  if (data) {
+    if (data.image) {
+      const urlMap = await resolveCloudUrls([data.image])
+      data.image = urlMap.get(data.image) || data.image
+    }
+    dish.value = data
+  }
 }
 
 function getCategoryText(category: DishCategory): string {

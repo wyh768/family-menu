@@ -191,8 +191,9 @@ export class FamilyService {
       const family = await this.getFamilyById(familyId)
       if (!family) return false
 
-      // 只有创建者可以移除成员，且不能移除自己
-      if (family.creatorId !== operatorId || targetUserId === operatorId) {
+      // 只有chef可以移除成员，且不能移除自己
+      const operator = family.members.find(m => m.userId === operatorId)
+      if (!operator || operator.role !== 'chef' || targetUserId === operatorId) {
         return false
       }
 

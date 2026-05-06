@@ -203,15 +203,6 @@ async function chooseImage() {
     if (res.tempFilePaths && res.tempFilePaths.length > 0) {
       const localPath = res.tempFilePaths[0]
 
-      const imageCheck = await ContentCheckService.checkImage(localPath)
-      if (!imageCheck.pass) {
-        uni.showToast({ title: '图片内容不合规', icon: 'none' })
-        return
-      }
-      if (imageCheck.error) {
-        uni.showToast({ title: imageCheck.error, icon: 'none' })
-      }
-
       newDishImage.value = localPath
 
       // 上传到云存储

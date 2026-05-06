@@ -75,6 +75,7 @@ import { useMenuStore } from '@/store/menu'
 import { useUserStore } from '@/store/user'
 import { MealService, getTodayString } from '@/services/meal.service'
 import { SmartRecommendService } from '@/services/smart_recommend.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import type { RecommendMeal } from '@/types'
 import LoadingSpinner from '@/components/LoadingSpinner.vue'
 
@@ -113,13 +114,15 @@ async function generateRecommendations() {
   try {
     const today = getTodayString()
     const results = await SmartRecommendService.getRecommendations(familyId, today)
+    const dishImages = results.map(r => r.dishImage).filter(Boolean) as string[]
+    const urlMap = await resolveCloudUrls(dishImages)
 
     recommendations.value = results.map(r => ({
       name: r.name,
       displayName: r.displayName,
       selectedDish: r.dishName,
       dishId: r.dishId,
-      dishImage: r.dishImage,
+      dishImage: r.dishImage ? (urlMap.get(r.dishImage) || r.dishImage) : r.dishImage,
       accepted: false
     }))
   } catch (error) {

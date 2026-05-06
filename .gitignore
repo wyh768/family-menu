@@ -19,3 +19,10 @@ dist
 *.njsproj
 *.sln
 *.sw?
+
+# AI tool configs
+.claude/
+.codex/
+
+# Reference files
+reference/

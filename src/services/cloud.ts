@@ -50,7 +50,8 @@ export async function callCloud<T = any>(params: CloudCallParams): Promise<Cloud
 }
 
 /**
- * 上传文件到云存储
+ * 上传文件到云存储，返回永久fileID
+ * 读取数据时通过 resolveCloudUrls 将 fileID 转为可公开访问的临时链接
  */
 export async function uploadFile(cloudPath: string, filePath: string): Promise<string | null> {
   // #ifdef MP-WEIXIN
@@ -66,6 +67,36 @@ export async function uploadFile(cloudPath: string, filePath: string): Promise<s
   }
   // #endif
   return null
+}
+
+/**
+ * 将 cloud:// fileID 转为可公开访问的临时HTTP链接
+ * 通过云函数解析（客户端getTempFileURL也受安全规则限制，云函数有完整权限）
+ */
+export async function resolveCloudUrls(urls: string[]): Promise<Map<string, string>> {
+  const result = new Map<string, string>()
+  const cloudUrls = urls.filter(u => u && u.startsWith('cloud://'))
+
+  if (cloudUrls.length === 0) return result
+
+  // #ifdef MP-WEIXIN
+  try {
+    const res = await callCloud<Record<string, string>>({
+      name: 'resolve_urls',
+      data: { fileIds: cloudUrls }
+    })
+
+    if (res.success && res.data) {
+      for (const [fileID, tempURL] of Object.entries(res.data)) {
+        result.set(fileID, tempURL)
+      }
+    }
+  } catch (error) {
+    console.error('解析云存储URL失败:', error)
+  }
+  // #endif
+
+  return result
 }
 
 /**

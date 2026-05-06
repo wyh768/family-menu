@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { UserService } from '@/services/user.service'
 import { FamilyService } from '@/services/family.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import type { User, Family } from '@/types'
 
 const STORAGE_KEY_USER = 'family_menu_user'
@@ -57,6 +58,10 @@ export const useUserStore = defineStore('user', () => {
     try {
       const user = await UserService.login({ nickName, avatarUrl })
       if (user) {
+        if (user.avatarUrl) {
+          const urlMap = await resolveCloudUrls([user.avatarUrl])
+          user.avatarUrl = urlMap.get(user.avatarUrl) || user.avatarUrl
+        }
         userInfo.value = user
         if (user.familyId) {
           await fetchFamilyInfo(user.familyId)
@@ -153,7 +158,12 @@ export const useUserStore = defineStore('user', () => {
     try {
       const success = await UserService.updateUser(userInfo.value._id, params)
       if (success) {
-        userInfo.value = { ...userInfo.value, ...params }
+        let resolvedParams = { ...params }
+        if (params.avatarUrl) {
+          const urlMap = await resolveCloudUrls([params.avatarUrl])
+          resolvedParams.avatarUrl = urlMap.get(params.avatarUrl) || params.avatarUrl
+        }
+        userInfo.value = { ...userInfo.value, ...resolvedParams }
       }
       return success
     } catch (error) {

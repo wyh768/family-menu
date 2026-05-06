@@ -108,6 +108,7 @@ import { ref, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useUserStore } from '@/store/user'
 import { OrderService } from '@/services/order.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import type { Order, OrderStatus } from '@/types'
 
 const userStore = useUserStore()
@@ -124,8 +125,22 @@ async function loadOrders() {
   if (!userStore.userInfo) return
 
   const userId = userStore.userInfo._id
-  receivedOrders.value = await OrderService.getMyOrders(userId)
-  sentOrders.value = await OrderService.getMyRequests(userId)
+  const rawReceived = await OrderService.getMyOrders(userId)
+  const rawSent = await OrderService.getMyRequests(userId)
+  const allUrls = [...rawReceived, ...rawSent].flatMap(o => [
+    o.dishImage, o.requesterAvatar
+  ]).filter(Boolean) as string[]
+  const urlMap = await resolveCloudUrls(allUrls)
+  receivedOrders.value = rawReceived.map(o => ({
+    ...o,
+    dishImage: o.dishImage ? (urlMap.get(o.dishImage) || o.dishImage) : o.dishImage,
+    requesterAvatar: o.requesterAvatar ? (urlMap.get(o.requesterAvatar) || o.requesterAvatar) : o.requesterAvatar
+  }))
+  sentOrders.value = rawSent.map(o => ({
+    ...o,
+    dishImage: o.dishImage ? (urlMap.get(o.dishImage) || o.dishImage) : o.dishImage,
+    requesterAvatar: o.requesterAvatar ? (urlMap.get(o.requesterAvatar) || o.requesterAvatar) : o.requesterAvatar
+  }))
 }
 
 function getStatusText(status: OrderStatus): string {

@@ -61,15 +61,6 @@ async function chooseAvatar() {
     if (res.tempFilePaths && res.tempFilePaths.length > 0) {
       const path = res.tempFilePaths[0]
 
-      const imageCheck = await ContentCheckService.checkImage(path)
-      if (!imageCheck.pass) {
-        uni.showToast({ title: '头像图片不合规', icon: 'none' })
-        return
-      }
-      if (imageCheck.error) {
-        uni.showToast({ title: imageCheck.error, icon: 'none' })
-      }
-
       localAvatarPath.value = path
       avatarUrl.value = path
     }

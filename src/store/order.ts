@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { OrderService } from '@/services/order.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { useUserStore } from './user'
 import type { Order, OrderStatus } from '@/types'
 
@@ -8,6 +9,19 @@ export const useOrderStore = defineStore('order', () => {
   const receivedOrders = ref<Order[]>([])
   const sentOrders = ref<Order[]>([])
   const isLoading = ref(false)
+
+  async function resolveOrderUrls(orders: Order[]): Promise<Order[]> {
+    const urls = orders.flatMap(o => [
+      o.dishImage,
+      o.requesterAvatar
+    ]).filter(Boolean) as string[]
+    const urlMap = await resolveCloudUrls(urls)
+    return orders.map(o => ({
+      ...o,
+      dishImage: o.dishImage ? (urlMap.get(o.dishImage) || o.dishImage) : o.dishImage,
+      requesterAvatar: o.requesterAvatar ? (urlMap.get(o.requesterAvatar) || o.requesterAvatar) : o.requesterAvatar
+    }))
+  }
 
   /**
    * 获取收到的点单
@@ -23,7 +37,7 @@ export const useOrderStore = defineStore('order', () => {
 
     isLoading.value = true
     try {
-      receivedOrders.value = await OrderService.getMyOrders(userId)
+      receivedOrders.value = await resolveOrderUrls(await OrderService.getMyOrders(userId))
     } catch (error) {
       console.error('获取收到的点单失败:', error)
     } finally {
@@ -45,7 +59,7 @@ export const useOrderStore = defineStore('order', () => {
 
     isLoading.value = true
     try {
-      sentOrders.value = await OrderService.getMyRequests(userId)
+      sentOrders.value = await resolveOrderUrls(await OrderService.getMyRequests(userId))
     } catch (error) {
       console.error('获取发起的点单失败:', error)
     } finally {

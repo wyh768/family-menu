@@ -88,6 +88,7 @@ import { useMenuStore } from '@/store/menu'
 import { useUserStore } from '@/store/user'
 import { OrderService } from '@/services/order.service'
 import { DishService } from '@/services/dish.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { getTodayString } from '@/services/meal.service'
 import type { Dish } from '@/types'
 
@@ -103,7 +104,13 @@ const orderMessage = ref('')
 onLoad(async () => {
   const familyId = userStore.userInfo?.familyId
   if (familyId) {
-    dishes.value = await DishService.getDishes(familyId)
+    const rawDishes = await DishService.getDishes(familyId)
+    const images = rawDishes.map(d => d.image).filter(Boolean) as string[]
+    const urlMap = await resolveCloudUrls(images)
+    dishes.value = rawDishes.map(d => ({
+      ...d,
+      image: urlMap.get(d.image) || d.image
+    }))
   }
 })
 

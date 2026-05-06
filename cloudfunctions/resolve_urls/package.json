@@ -1,0 +1,9 @@
+{
+  "name": "resolve_urls",
+  "version": "1.0.0",
+  "description": "将云存储fileID转为可公开访问的临时链接",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

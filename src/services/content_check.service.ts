@@ -8,13 +8,24 @@ interface ContentCheckResult {
 export class ContentCheckService {
   static async checkText(content: string): Promise<ContentCheckResult> {
     // #ifdef MP-WEIXIN
-    const result = await callCloud<{ pass: boolean }>({
-      name: 'content_check',
-      data: { content, type: 'text' }
-    })
-    return {
-      pass: result.success && result.data?.pass === true,
-      error: result.error
+    try {
+      const result = await callCloud<{ pass: boolean }>({
+        name: 'content_check',
+        data: { content, type: 'text' }
+      })
+
+      if (result.success) {
+        return {
+          pass: result.data?.pass === true,
+          error: result.data?.pass === true ? undefined : '内容包含不合规文字'
+        }
+      }
+
+      // 云函数调用失败时，不直接判定为不合规，返回pass=true让用户可以继续操作
+      return { pass: true, error: '审核服务暂时不可用，已跳过审核' }
+    } catch (error) {
+      console.error('文本审核异常:', error)
+      return { pass: true, error: '审核服务暂时不可用，已跳过审核' }
     }
     // #endif
     return { pass: true }

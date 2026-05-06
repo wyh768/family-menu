@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { DishService } from '@/services/dish.service'
 import { MealService, getTodayString, createEmptyMeals } from '@/services/meal.service'
-import { ContentCheckService } from '@/services/content_check.service'
+import { resolveCloudUrls } from '@/services/cloud'
 import { useUserStore } from './user'
 import type { Dish, Meal, MealPlan, DishCategory } from '@/types'
 
@@ -53,7 +53,13 @@ export const useMenuStore = defineStore('menu', () => {
 
     isLoading.value = true
     try {
-      dishes.value = await DishService.getDishes(familyId)
+      const rawDishes = await DishService.getDishes(familyId)
+      const images = rawDishes.map(d => d.image).filter(Boolean) as string[]
+      const urlMap = await resolveCloudUrls(images)
+      dishes.value = rawDishes.map(d => ({
+        ...d,
+        image: urlMap.get(d.image) || d.image
+      }))
     } catch (error) {
       console.error('获取菜品失败:', error)
     } finally {
@@ -78,7 +84,12 @@ export const useMenuStore = defineStore('menu', () => {
     try {
       const plan = await MealService.getOrCreateTodayPlan(familyId)
       if (plan) {
-        todayMeals.value = plan.meals
+        const mealImages = plan.meals.map(m => m.dishImage).filter(Boolean) as string[]
+        const urlMap = await resolveCloudUrls(mealImages)
+        todayMeals.value = plan.meals.map(m => ({
+          ...m,
+          dishImage: m.dishImage ? (urlMap.get(m.dishImage) || m.dishImage) : m.dishImage
+        }))
         planId.value = plan._id
       }
     } catch (error) {
@@ -131,12 +142,7 @@ export const useMenuStore = defineStore('menu', () => {
 
     if (!familyId || !creatorId) {
       console.warn('未加入家庭，无法添加菜品')
-      return false
-    }
-
-    const textCheck = await ContentCheckService.checkText(params.name)
-    if (!textCheck.pass) {
-      uni.showToast({ title: '菜名包含不合规内容', icon: 'none' })
+      uni.showToast({ title: '请先加入家庭', icon: 'none' })
       return false
     }
 
@@ -215,7 +221,16 @@ export const useMenuStore = defineStore('menu', () => {
 
     isLoading.value = true
     try {
-      weeklyPlans.value = await MealService.getWeeklyPlans(familyId, startDate, endDate)
+      const rawPlans = await MealService.getWeeklyPlans(familyId, startDate, endDate)
+      const allMealImages = rawPlans.flatMap(p => p.meals.map(m => m.dishImage)).filter(Boolean) as string[]
+      const urlMap = await resolveCloudUrls(allMealImages)
+      weeklyPlans.value = rawPlans.map(p => ({
+        ...p,
+        meals: p.meals.map(m => ({
+          ...m,
+          dishImage: m.dishImage ? (urlMap.get(m.dishImage) || m.dishImage) : m.dishImage
+        }))
+      }))
     } catch (error) {
       console.error('获取周计划失败:', error)
     } finally {
